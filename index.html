@@ -4,16 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Askari Skyline Apartments</title>
-<meta name="claude:search" content="An interactive property website for a residential apartment tower in Lahore. Visitors rotate a 3D model of the building, pick a floor to see which residences it holds, open floor plans with clickable rooms that show interior renders, browse a gallery, watch the project film and send an enquiry by WhatsApp. Dark, cinematic real estate showcase with terracotta accents.">
+<meta name="claude:search" content="An interactive launch website for a residential apartment tower in Lahore. Scrolling switches the building's lights on from dusk to night, a 3D model shows the sun and shadows at any hour and highlights matching floors, and each floor plan rises into a rotatable 3D dollhouse with a guided room-by-room tour. Dark cinematic real estate showcase with terracotta accents.">
 <meta name="description" content="Askari Skyline Apartments: 3 bed, 4 bed and penthouse residences on Airport Road, Askari 10, Lahore. By Optimus Construction (Pvt) Ltd.">
+<meta property="og:title" content="Askari Skyline Apartments · Askari 10, Lahore">
+<meta property="og:description" content="Explore the building in 3D, walk through every residence and book a viewing.">
+<meta property="og:image" content="hero-night.jpg">
 <link rel="icon" href="logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#121315;--bg2:#1a1b1e;--card:#222327;--line:#34353a;--ink:#f3eee8;--mute:#a9a39b;--terra:#c36d6a;--terra2:#d98b86;--taupe:#b8b0a5;--green:#7cba92}
+:root{color-scheme:dark;--bg:#121315;--bg2:#1a1b1e;--card:#222327;--line:#34353a;--ink:#f3eee8;--mute:#a9a39b;--terra:#c36d6a;--terra2:#d98b86;--taupe:#b8b0a5;--green:#7cba92;--cream:#efe9e1}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:400;line-height:1.08;margin:0}
 h2{font-size:clamp(32px,4.2vw,52px);letter-spacing:-.01em}
@@ -22,20 +25,36 @@ a{color:inherit}img{display:block;max-width:100%}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#16171a;font:500 15px Jost,sans-serif;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .btn:hover{background:var(--terra);border-color:var(--terra);color:#fff}
-.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(243,238,232,.45)}
-.btn.ghost:hover{border-color:var(--ink);background:rgba(243,238,232,.08)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(243,238,232,.45)}.btn.ghost:hover{border-color:var(--ink);background:rgba(243,238,232,.08)}
 .btn.terra{background:var(--terra);border-color:var(--terra);color:#fff}.btn.terra:hover{background:var(--terra2);border-color:var(--terra2)}
 .eyebrow{font-size:14px;color:var(--terra2);margin:0 0 14px;letter-spacing:.02em}
 .lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:60ch}
+.tiny{font-size:13px;color:var(--mute)}
 :focus-visible{outline:2px solid var(--terra2);outline-offset:3px}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--ink);font:400 14px Jost,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.chip:hover,.chip.on{background:var(--ink);color:#16171a;border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <style>
-.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:20px;padding:14px clamp(16px,3vw,36px);transition:background .3s,backdrop-filter .3s}
+#pre{position:fixed;inset:0;z-index:200;background:#0e0f11;display:grid;place-items:center;transition:opacity .9s ease,visibility .9s}
+#pre.done{opacity:0;visibility:hidden}
+.pre-in{display:grid;justify-items:center;gap:22px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:84px}
+.bars i{display:block;width:26px;background:var(--taupe);transform-origin:bottom;animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+.bars i:nth-child(1){height:62px}.bars i:nth-child(2){height:84px;background:var(--terra);animation-delay:.15s}.bars i:nth-child(3){height:70px;animation-delay:.3s}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.pre-in b{font-weight:500;letter-spacing:.42em;font-size:14px;padding-left:.42em}
+.pre-bar{width:160px;height:2px;background:#2a2b2f;overflow:hidden}.pre-bar span{display:block;height:100%;width:0;background:var(--terra2);transition:width .3s}
+</style>
+<div id="pre" aria-hidden="true"><div class="pre-in"><div class="bars"><i></i><i></i><i></i></div><b>ASKARI SKYLINE</b><div class="pre-bar"><span id="preBar"></span></div></div></div>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:20px;padding:14px clamp(16px,3vw,36px);transition:background .3s}
 .top.solid{background:rgba(18,19,21,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand img{height:40px;width:auto}
@@ -45,8 +64,8 @@ a{color:inherit}img{display:block;max-width:100%}
 .nav a{padding:8px 16px;border-radius:999px;font-size:14px;text-decoration:none;color:#d9d3cb;transition:background .2s,color .2s}
 .nav a:hover,.nav a.on{background:var(--ink);color:#16171a}
 .top .btn{min-height:42px;padding:0 18px;font-size:14px}
-.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,21,24,.5);color:var(--ink);cursor:pointer}
-@media(max-width:980px){.nav{display:none;position:absolute;top:70px;left:16px;right:16px;flex-direction:column;border-radius:20px;padding:10px;background:rgba(18,19,21,.96)}.nav.open{display:flex}.nav a{padding:14px 16px;font-size:16px}.menu-btn{display:block}.top .btn{display:none}}
+.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,21,24,.5);color:var(--ink);cursor:pointer;font-size:18px}
+@media(max-width:1020px){.nav{display:none;position:absolute;top:70px;left:16px;right:16px;flex-direction:column;border-radius:20px;padding:10px;background:rgba(18,19,21,.96)}.nav.open{display:flex}.nav a{padding:14px 16px;font-size:16px}.menu-btn{display:block}.top .btn{display:none}}
 </style>
 <header class="top" id="top">
   <a class="brand" href="#hero" aria-label="Askari Skyline home"><img src="logo-mark.png" alt=""><b>SKYLINE<span>ASKARI</span></b></a>
@@ -58,151 +77,199 @@ a{color:inherit}img{display:block;max-width:100%}
 </header>
 
 <style>
-.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:flex;align-items:flex-end}
-.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 26s ease-in-out infinite alternate;transform-origin:62% 40%}
-@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.12) translateX(-1.5%)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,13,15,.55) 0%,rgba(12,13,15,0) 26%,rgba(12,13,15,.05) 50%,rgba(12,13,15,.88) 100%),linear-gradient(90deg,rgba(12,13,15,.6),rgba(12,13,15,0) 55%)}
-.hero-in{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:30px;padding-bottom:clamp(28px,6vh,64px)}
-.hero h1{font-size:clamp(44px,9vw,124px);letter-spacing:-.02em;line-height:.95}
-.hero h1 .serif{display:block;font-size:.46em;color:var(--taupe);margin-top:12px;letter-spacing:0}
-.hero .eyebrow{color:#e9c3bd}
-.stats{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,44px);margin:28px 0 30px}
+.hero{position:relative;height:280vh}
+.hero-pin{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden}
+.hero-pin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 50%;transform-origin:42% 55%;will-change:transform,opacity}
+#hNight{opacity:0}
+.hero-pin::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,13,15,.5) 0%,rgba(12,13,15,0) 24%,rgba(12,13,15,0) 52%,rgba(12,13,15,.88) 100%),linear-gradient(90deg,rgba(12,13,15,.55),rgba(12,13,15,0) 55%);pointer-events:none}
+.h-txt{position:absolute;z-index:2;left:0;right:0;bottom:clamp(28px,7vh,72px)}
+.h-txt .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:30px}
+.hero h1{font-size:clamp(46px,9vw,128px);letter-spacing:-.02em;line-height:.95}
+.hero h1 .serif{display:block;font-size:.44em;color:var(--taupe);margin-top:12px;letter-spacing:0}
+.hero .eyebrow{color:#ecc6c0}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,44px);margin:26px 0 28px}
 .stats div{font-size:13px;color:var(--mute)}.stats b{display:block;font-weight:400;font-size:clamp(26px,2.6vw,34px);color:var(--ink);line-height:1.1}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.play{display:grid;place-items:center;gap:10px;text-decoration:none;font-size:13px;color:#e2ddd6;background:none;border:0;cursor:pointer;font-family:inherit}
-.play i{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(6px);background:rgba(255,255,255,.08);transition:transform .3s,background .3s}
-.play:hover i{transform:scale(1.06);background:rgba(195,109,106,.5)}
-.pill{display:inline-block;margin-bottom:18px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);font-size:13px;background:rgba(0,0,0,.25);backdrop-filter:blur(6px)}
-@media(max-width:700px){.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero-in{grid-template-columns:1fr}.play{display:flex;align-items:center;gap:12px}.play i{width:56px;height:56px}}
+.pill{display:inline-block;margin-bottom:16px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);font-size:13px;background:rgba(0,0,0,.25);backdrop-filter:blur(6px)}
+.lightcue{display:grid;justify-items:end;gap:10px;text-align:right;font-size:13px;color:#e2ddd6}
+.meter{width:150px;height:2px;background:rgba(255,255,255,.2);position:relative}.meter span{position:absolute;inset:0 auto 0 0;width:0;background:#ffd29c;box-shadow:0 0 12px #ffb46a}
+.lightcue b{font-weight:400;font-size:22px;color:#fff}
+.h-time{position:absolute;z-index:2;top:96px;right:clamp(16px,4vw,40px);font-size:13px;color:#ddd;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.3);backdrop-filter:blur(6px)}
+.scrollhint{position:absolute;z-index:2;left:50%;bottom:16px;transform:translateX(-50%);font-size:12px;color:#ccc;display:grid;justify-items:center;gap:6px;transition:opacity .4s}
+.scrollhint i{width:1px;height:28px;background:linear-gradient(#fff,transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:700px){.hero-pin img{object-position:40% 50%}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.h-txt .wrap{grid-template-columns:1fr}.lightcue{justify-items:start;text-align:left}.scrollhint{display:none}}
 </style>
 <section class="hero" id="hero">
-  <img class="bg" src="ext-night-street.jpg" srcset="ext-night-street-sm.jpg 960w, ext-night-street.jpg 2560w" sizes="100vw" alt="Askari Skyline at night from Airport Road">
-  <div class="wrap hero-in">
-    <div>
-      <span class="pill">Now booking · Price on request</span>
-      <p class="eyebrow">Askari 10 · Airport Road · Lahore</p>
-      <h1>Askari Skyline <span class="serif">Elevated urban living</span></h1>
-      <div class="stats">
-        <div><b>108</b>Residences</div><div><b>5</b>Residence types</div><div><b>G + 13</b>Levels</div><div><b>2</b>Basement levels</div>
+  <div class="hero-pin">
+    <img id="hDusk" src="hero-dusk.jpg" srcset="hero-dusk-sm.jpg 1200w, hero-dusk.jpg 2400w" sizes="100vw" alt="Askari Skyline at dusk from the boulevard">
+    <img id="hNight" src="hero-night.jpg" srcset="hero-night-sm.jpg 1200w, hero-night.jpg 2400w" sizes="100vw" alt="" aria-hidden="true">
+    <div class="h-time" id="hTime">6:40 pm · Airport Road</div>
+    <div class="h-txt"><div class="wrap">
+      <div>
+        <span class="pill">Now booking · Price on request</span>
+        <p class="eyebrow">Askari 10 · Airport Road · Lahore</p>
+        <h1>Askari Skyline <span class="serif">Elevated urban living</span></h1>
+        <div class="stats"><div><b data-count="108">108</b>Residences</div><div><b data-count="5">5</b>Residence types</div><div><b>G + 13</b>Levels</div><div><b data-count="4">4</b>Rooftop penthouses</div></div>
+        <div class="cta"><a class="btn" href="#building">Explore the building in 3D</a><a class="btn ghost" href="#residences">Walk through a home</a></div>
       </div>
-      <div class="cta"><a class="btn" href="#building">Explore the building in 3D</a><a class="btn ghost" href="#residences">Choose your residence</a></div>
-    </div>
-    <button class="play" id="heroPlay" aria-label="Watch the project film"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></i>Watch the film</button>
+      <div class="lightcue"><span id="cueTxt">Scroll to switch on the lights</span><div class="meter"><span id="meter"></span></div><b id="cuePct">Dusk</b></div>
+    </div></div>
+    <div class="scrollhint" id="sHint"><i></i>Scroll</div>
   </div>
 </section>
 
 <style>
-.intro{padding:clamp(80px,11vw,140px) 0;background:var(--bg)}
-.intro .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
-.intro blockquote{margin:0;font-size:clamp(30px,3.6vw,46px);line-height:1.15}
-.intro blockquote .serif{color:var(--terra2)}
-.partners{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.partners span{padding:10px 16px;border:1px solid var(--line);border-radius:12px;font-size:14px;color:var(--mute)}.partners b{display:block;color:var(--ink);font-weight:500}
-.intro figure{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/5;position:relative}
-.intro figure img{width:100%;height:100%;object-fit:cover}
-.intro figcaption{position:absolute;left:14px;bottom:14px;font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.5)}
-@media(max-width:820px){.intro .wrap{grid-template-columns:1fr}.intro figure{aspect-ratio:4/3}}
+.intro{padding:clamp(90px,12vw,160px) 0;background:var(--bg)}
+.lit{font-size:clamp(28px,3.6vw,50px);line-height:1.2;max-width:22ch;margin:0}
+.lit span{opacity:.16;transition:opacity .3s}
+.lit span.on{opacity:1}
+.lit span.t{opacity:1}
+.lit .t{color:var(--terra2)}
+.intro-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:end}
+.partners{display:grid;gap:0;margin-top:30px}
+.partners div{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--mute);font-size:14px}.partners b{color:var(--ink);font-weight:400;text-align:right}
+@media(max-width:820px){.intro-grid{grid-template-columns:1fr}}
 </style>
 <section class="intro">
-  <div class="wrap">
+  <div class="wrap intro-grid">
+    <div><p class="eyebrow">About the project</p><p class="lit" id="lit">When living at Skyline, <span class="t">you can be at your best</span> every single day. 108 homes above Airport Road, made for light, space and quiet.</p></div>
     <div class="reveal">
-      <p class="eyebrow">About the project</p>
-      <blockquote>When living at Skyline, <span class="serif">you can be at your best</span> every single day.</blockquote>
-      <p class="lead" style="margin-top:26px">Askari Skyline is a residential block of 108 apartments on a 6.64 kanal site in Askari 10, facing Airport Road. Three and four bedroom residences, terrace homes and four penthouses with private rooftop gardens, planned around two residential entrances, basement parking and round-the-clock security.</p>
-      <div class="partners"><span>Developer<b>Optimus Construction (Pvt) Ltd</b></span><span>In partnership with<b>Army Housing Directorate</b></span><span>Architects<b>Ahmad Zaka &amp; Associates</b></span></div>
+      <p class="lead">A residential block of 108 apartments on a 6.64 kanal site in Askari 10: three and four bedroom homes, terrace residences and four penthouses with private rooftop gardens, planned around two grand entrances, basement parking and round-the-clock security.</p>
+      <div class="partners"><div>Developer<b>Optimus Construction (Pvt) Ltd</b></div><div>In partnership with<b>Army Housing Directorate</b></div><div>Architects<b>Ahmad Zaka &amp; Associates</b></div></div>
     </div>
-    <figure class="reveal"><img src="ext-entrance.jpg" alt="Main entrance of Askari Skyline with white canopies at night" loading="lazy"><figcaption>Arrival · artist's impression</figcaption></figure>
   </div>
 </section>
 
 <style>
-.bld{position:relative;background:#0d0f14;overflow:hidden}
-.bld-head{position:absolute;z-index:3;top:clamp(80px,9vw,110px);left:0;right:0;pointer-events:none}
-.bld-head .wrap>*{pointer-events:auto}
-.bld-head p.lead{max-width:44ch;margin-top:14px}
-.bld-head{transition:opacity .5s}.bld.sel .bld-head{opacity:.18}
-.stage{position:relative;height:min(100svh,940px);min-height:640px;background:linear-gradient(180deg,#0f1528 0%,#232a48 30%,#4d4262 48%,#8a5f63 58%,#4a3b55 70%,#1c1d22 100%);transition:background 1s}
-.stage.night{background:linear-gradient(180deg,#05070e 0%,#0b1020 40%,#18203a 60%,#0d1222 75%,#0b0c10 100%)}
-.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab}
-.stage canvas:active{cursor:grabbing}
-.stage .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
-.rail{position:absolute;z-index:4;right:clamp(12px,2.5vw,32px);top:50%;transform:translateY(-44%);display:flex;flex-direction:column;gap:3px;padding:8px;border-radius:20px;background:rgba(13,15,20,.6);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.rail button{width:52px;height:30px;border-radius:999px;border:0;background:transparent;color:#cfc9c1;font:500 13px Jost,sans-serif;cursor:pointer}
+.bld{position:relative;background:#0d0f14}
+.bld-head{padding:clamp(80px,9vw,120px) 0 28px}
+.bld-head .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.modes{display:flex;gap:6px;padding:6px;border-radius:999px;background:#17191f;border:1px solid var(--line)}
+.modes button{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:#cfc9c1;font:400 15px Jost,sans-serif;cursor:pointer}
+.modes button.on{background:var(--ink);color:#16171a}
+.stage{position:relative;height:min(88svh,860px);min-height:600px;transition:background .6s}
+.three{position:absolute;inset:0}
+.three canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
+.three canvas:active{cursor:grabbing}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+.glass{background:rgba(14,16,21,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.rail{position:absolute;z-index:4;right:clamp(12px,2.5vw,32px);top:24px;display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:20px}
+.rail button{width:52px;height:29px;border-radius:999px;border:0;background:transparent;color:#cfc9c1;font:500 13px Jost,sans-serif;cursor:pointer}
 .rail button:hover{background:rgba(255,255,255,.12)}
 .rail button.on{background:var(--terra);color:#fff}
+.rail button.match{box-shadow:inset 0 0 0 1.5px var(--terra2);color:#fff}
 .rail hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:4px 6px}
-.panel{position:absolute;z-index:4;left:clamp(16px,4vw,40px);bottom:clamp(16px,4vw,40px);width:min(380px,calc(100% - 120px));padding:22px;border-radius:20px;background:rgba(16,17,21,.78);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.panel{position:absolute;z-index:4;left:clamp(16px,3vw,32px);top:24px;width:min(380px,calc(100% - 120px));padding:22px;border-radius:20px}
 .panel small{color:var(--mute);font-size:13px}
 .panel h3{font-size:30px;margin:4px 0 10px}
 .panel p{margin:0 0 14px;color:#d6d0c8;font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--ink);font:400 14px Jost,sans-serif;cursor:pointer}
-.chip:hover,.chip.on{background:var(--ink);color:#16171a;border-color:var(--ink)}
-.tools{position:absolute;z-index:4;right:clamp(12px,2.5vw,32px);bottom:clamp(16px,4vw,40px);display:flex;gap:8px}
-.tools button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(13,15,20,.6);color:var(--ink);font:400 13px Jost,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
-.tools button.on{background:var(--ink);color:#16171a}
+.alt{display:flex;align-items:baseline;gap:8px;margin:0 0 12px}.alt b{font-size:34px;font-weight:400}.alt span{color:var(--mute);font-size:13px}
+.q{margin:0 0 14px}.q div{font-size:13px;color:var(--mute);margin-bottom:8px}
+.q .chip{min-height:36px;font-size:13px}
+.res-card{margin-top:6px;padding:14px;border-radius:14px;background:rgba(195,109,106,.16);border:1px solid rgba(217,139,134,.4)}
+.res-card b{font-size:20px;font-weight:400;display:block}
+.sun{position:absolute;z-index:4;left:clamp(16px,3vw,32px);right:clamp(90px,10vw,120px);bottom:22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding:14px 18px;border-radius:20px}
+.sun label{display:flex;align-items:center;gap:12px;flex:1 1 280px;font-size:13px;color:var(--mute)}
+.sun input[type=range]{flex:1;accent-color:var(--terra2);height:30px}
+.sun .clock{font-size:22px;min-width:92px;color:var(--ink)}
+.sun .seg{display:flex;gap:4px}
+.sun .seg button,.sun>button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--ink);font:400 13px Jost,sans-serif;cursor:pointer}
+.sun .seg button.on,.sun>button.on{background:var(--ink);color:#16171a}
+.sunnote{flex-basis:100%;font-size:12px;color:var(--mute);margin:-4px 0 0}
 .tip{position:absolute;z-index:5;pointer-events:none;padding:8px 12px;border-radius:12px;background:rgba(243,238,232,.95);color:#17181b;font-size:13px;line-height:1.35;transform:translate(14px,-50%);opacity:0;transition:opacity .15s;white-space:nowrap}
-.tip b{font-weight:600}
-.hint{position:absolute;z-index:4;left:50%;top:58%;transform:translate(-50%,-50%);padding:10px 16px;border-radius:999px;background:rgba(13,15,20,.65);font-size:13px;color:#ddd;pointer-events:none;transition:opacity .5s}
-@media(max-width:760px){.stage{height:auto;min-height:0;aspect-ratio:auto;padding-top:0}.stage .three{position:relative;height:62svh;min-height:420px}.bld-head{position:relative;top:0;padding:80px 0 20px}.rail{position:relative;inset:auto;transform:none;flex-direction:row;overflow-x:auto;border-radius:16px;margin:12px 16px;right:auto;top:auto}.rail hr{border-top:0;border-left:1px solid rgba(255,255,255,.12);margin:4px}.rail button{flex:none;width:48px;height:40px}.panel{position:relative;left:auto;bottom:auto;width:auto;margin:0 16px 30px}.tools{top:12px;bottom:auto;right:12px}}
-@media(min-width:761px){.stage .three{position:absolute;inset:0}}
+.zoom{position:absolute;z-index:4;right:clamp(12px,2.5vw,32px);bottom:22px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(14,16,21,.7);color:#fff;font-size:20px;cursor:pointer}
+.zoom button.on{background:var(--ink);color:#16171a}
+@media(max-width:860px){.stage{height:auto;min-height:0;display:flex;flex-direction:column}.three{position:relative;height:60svh;min-height:400px;order:1}.rail{position:relative;inset:auto;flex-direction:row;overflow-x:auto;border-radius:16px;margin:12px 16px 0;order:2}.rail hr{border-top:0;border-left:1px solid rgba(255,255,255,.12);margin:4px}.rail button{flex:none;width:46px;height:40px}.sun{position:relative;inset:auto;margin:12px 16px 0;order:3}.panel{position:relative;inset:auto;width:auto;margin:12px 16px 30px;order:4}.zoom{top:12px;bottom:auto;right:12px}}
 </style>
 <section class="bld" id="building">
   <div class="bld-head"><div class="wrap">
-    <p class="eyebrow">The building · interactive 3D</p>
-    <h2>Choose a level, <span class="serif">see what lives there</span></h2>
-    <p class="lead">Drag to turn the building. Tap a floor, or pick one from the list, to lift the levels above it and see which residences it holds.</p>
+    <div class="reveal"><p class="eyebrow">The building · interactive 3D</p><h2>Any floor, <span class="serif">any hour of the day</span></h2><p class="lead" style="margin-top:14px">Turn the building, drag the sun across the sky and watch the lights come on. Pick a floor to lift the levels above it, or tell us what you need and we'll light up the floors that match.</p></div>
+    <div class="modes" role="tablist" aria-label="Building mode"><button class="on" data-mode="floors" role="tab">Explore floors</button><button data-mode="find" role="tab">Find my home</button></div>
   </div></div>
   <div class="stage" id="stage">
-    <div class="three" id="three"><div class="loading" id="loading">Loading 3D model…</div><div class="hint" id="hint">Drag to rotate · tap a floor</div></div>
+    <div class="three" id="three"><div class="loading" id="loading">Loading 3D model…</div></div>
     <div class="tip" id="tip"></div>
-    <div class="rail" id="rail" aria-label="Choose a level"></div>
-    <div class="tools"><button id="tTouch" hidden>Rotate</button><button id="tDusk" class="on">Dusk</button><button id="tNight">Night</button><button id="tSpin" aria-pressed="true">Auto‑turn</button></div>
-    <div class="panel" id="panel" aria-live="polite">
-      <small>Askari Skyline · Ground + 13</small>
-      <h3>The whole building</h3>
-      <p>108 residences across five types, two basements of parking and four penthouses with private rooftop gardens at the top.</p>
-      <div class="chips" id="panelChips"></div>
+    <div class="rail glass" id="rail" aria-label="Choose a level"></div>
+    <div class="panel glass" id="panel" aria-live="polite"></div>
+    <div class="sun glass" id="sun">
+      <label><span class="clock" id="clock">4:36 pm</span><input type="range" id="tod" min="5" max="23.75" step="0.05" value="16.6" aria-label="Time of day"></label>
+      <div class="seg" role="group" aria-label="Season"><button data-dec="23.44">June</button><button data-dec="0">March</button><button data-dec="-23.44" class="on">December</button></div>
+      <button id="play" aria-pressed="false">▶ Play a day</button>
+      <p class="sunnote">Approximate sun path for Lahore. Shadows and light are indicative.</p>
     </div>
+    <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="spin" aria-label="Auto-turn" aria-pressed="true" class="on" title="Auto-turn">⟳</button><button id="touchRot" hidden aria-label="Rotate with touch" title="Rotate">✋</button></div>
   </div>
 </section>
 
 <style>
 .res{padding:clamp(80px,10vw,130px) 0;background:var(--bg2)}
-.res-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
+.res-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;padding:6px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
 .tabs button{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:#cfc9c1;font:400 15px Jost,sans-serif;cursor:pointer;white-space:nowrap}
 .tabs button.on{background:var(--ink);color:#16171a}
-.res-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.plan{position:relative;border-radius:22px;background:#f6f3ee;padding:clamp(10px,2vw,22px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
-.plan-in{position:relative}
-.plan img{width:100%;height:auto;border-radius:8px}
-.hs{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;background:var(--terra);cursor:pointer;box-shadow:0 0 0 6px rgba(195,109,106,.28);display:grid;place-items:center;color:#fff;font-size:18px;line-height:1;animation:pulse 2.4s ease-in-out infinite;padding:0}
-.hs::after{content:attr(data-l);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:#17181b;color:#fff;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
-.hs:hover::after,.hs:focus-visible::after{opacity:1}
-.hs.noimg{background:#4a4b50;box-shadow:0 0 0 6px rgba(74,75,80,.25)}
-@keyframes pulse{50%{box-shadow:0 0 0 11px rgba(195,109,106,.08)}}
-.plan-note{position:absolute;left:clamp(16px,2.5vw,30px);top:clamp(16px,2.5vw,30px);font-size:12px;color:#5a554f;background:rgba(255,255,255,.85);padding:4px 10px;border-radius:999px}
+.res-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.dh{position:relative;border-radius:24px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#f6f2ec 0%,#e7e0d6 60%,#d8cfc3 100%);aspect-ratio:4/3.1;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.dh canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
+.pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;background:var(--terra);color:#fff;font-size:17px;cursor:pointer;box-shadow:0 0 0 6px rgba(195,109,106,.28),0 6px 16px rgba(0,0,0,.25);animation:pulse 2.4s ease-in-out infinite;padding:0;transition:opacity .3s,background .2s}
+.pin.noimg{background:#55565b;box-shadow:0 0 0 6px rgba(85,86,91,.22)}
+.pin.on{background:#16171a;animation:none}
+.pin::after{content:attr(data-l);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:#17181b;color:#fff;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.pin:hover::after,.pin:focus-visible::after,.pin.on::after{opacity:1}
+@keyframes pulse{50%{box-shadow:0 0 0 11px rgba(195,109,106,.06),0 6px 16px rgba(0,0,0,.25)}}
+.dh-bar{position:absolute;z-index:3;left:14px;right:14px;top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.dh-bar .seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.8);backdrop-filter:blur(8px)}
+.dh-bar button{min-height:36px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#2a2b2f;font:500 13px Jost,sans-serif;cursor:pointer}
+.dh-bar .seg button.on{background:#17181b;color:#fff}
+.dh-bar .tour{background:#17181b;color:#fff}
+.dh-bar .tour.on{background:var(--terra)}
+.room{position:absolute;z-index:4;left:14px;bottom:14px;width:min(340px,calc(100% - 28px));border-radius:18px;overflow:hidden;background:#141518;box-shadow:0 20px 50px rgba(0,0,0,.4);transform:translateY(12px);opacity:0;pointer-events:none;transition:opacity .45s,transform .45s}
+.room.show{opacity:1;transform:none;pointer-events:auto}
+.room-img{position:relative;aspect-ratio:16/10;background:#0c0d0f;overflow:hidden;cursor:zoom-in}
+.room-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.room-img img.on{opacity:1;animation:kb 7s ease-out both}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.room-img .none{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);text-align:center;padding:20px;font-size:14px}
+.room-b{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
+.room-b small{color:var(--mute);font-size:12px;display:block}
+.room-b h3{font-size:20px}
+.room-b .r{display:flex;gap:6px}
+.room-b .r button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.room .x{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
+.prog{height:2px;background:#2b2c30}.prog span{display:block;height:100%;width:0;background:var(--terra2)}
+.planview{position:absolute;inset:0;padding:60px 16px 16px;display:none;background:#f6f3ee}
+.planview.show{display:block}
+.planview .pi{position:relative;max-width:100%;max-height:100%;margin:0 auto;aspect-ratio:var(--ar)}
+.planview img{width:100%;height:100%;object-fit:contain}
+.planview .pin{position:absolute}
 .info h3{font-size:clamp(32px,3.4vw,44px)}
-.info .area{font-size:clamp(26px,2.6vw,34px);margin:16px 0 2px}
-.info .area small{font-size:15px;color:var(--mute)}
+.info .area{font-size:clamp(26px,2.6vw,34px);margin:16px 0 2px}.info .area small{font-size:15px;color:var(--mute)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:16px;overflow:hidden;margin:22px 0}
 .facts div{background:var(--bg2);padding:14px;font-size:13px;color:var(--mute)}.facts b{display:block;color:var(--ink);font-weight:400;font-size:20px}
 .info ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px}
 .info li{padding-left:22px;position:relative;color:#d6d0c8}.info li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:1px;background:var(--terra2)}
-.rooms{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-.rooms .chip{min-height:36px;font-size:13px}
-.tiny{font-size:13px;color:var(--mute)}
-@media(max-width:900px){.res-grid{grid-template-columns:1fr}.hs{width:26px;height:26px;margin:-13px 0 0 -13px}}
+@media(max-width:980px){.res-grid{grid-template-columns:1fr}.dh{aspect-ratio:4/4.2}}
 </style>
 <section class="res" id="residences">
   <div class="wrap">
     <div class="res-head reveal">
-      <div><p class="eyebrow">Residences</p><h2>Walk through <span class="serif">every room</span></h2></div>
+      <div><p class="eyebrow">Residences · plans in 3D</p><h2>Watch the plan <span class="serif">rise into a home</span></h2></div>
       <div class="tabs" id="tabs" role="tablist"></div>
     </div>
     <div class="res-grid">
-      <div class="plan reveal"><div class="plan-in" id="planIn"></div><span class="plan-note">Tap a point to step inside</span></div>
+      <div class="dh" id="dh">
+        <div class="pins" id="pins"></div>
+        <div class="planview" id="planview"><div class="pi" id="planPi"></div></div>
+        <div class="dh-bar"><div class="seg" role="group" aria-label="View"><button class="on" data-v="3d">3D</button><button data-v="plan">Plan</button></div><div class="seg"><button class="tour" id="tourBtn" aria-pressed="false">▶ Take the tour</button><button id="dhRot" hidden>Rotate</button></div></div>
+        <div class="room" id="room" aria-live="polite">
+          <button class="x" id="roomX" aria-label="Close room">×</button>
+          <div class="room-img" id="roomImg" title="View larger"></div>
+          <div class="prog"><span id="prog"></span></div>
+          <div class="room-b"><div><small id="roomRes"></small><h3 id="roomName"></h3><small id="roomSize"></small></div><div class="r"><button id="roomPrev" aria-label="Previous room">←</button><button id="roomNext" aria-label="Next room">→</button></div></div>
+        </div>
+      </div>
       <div class="info reveal" id="info"></div>
     </div>
   </div>
@@ -212,11 +279,10 @@ a{color:inherit}img{display:block;max-width:100%}
 .ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:80svh;background:var(--bg)}
 .ph-img{position:relative;overflow:hidden}
 .ph-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph-img img+img{left:auto;right:24px;bottom:24px;top:auto;width:34%;height:auto;aspect-ratio:1;border-radius:18px;border:4px solid var(--bg);inset:auto 24px 24px auto}
+.ph-img img+img{inset:auto 24px 24px auto;width:34%;height:auto;aspect-ratio:1;border-radius:18px;border:4px solid var(--bg)}
 .ph-txt{padding:clamp(40px,7vw,100px) clamp(20px,5vw,80px);display:flex;flex-direction:column;justify-content:center}
-.ph-txt .big{font-size:clamp(48px,6vw,80px);line-height:1;margin:26px 0 6px}
-.ph-txt .big small{font-size:16px;color:var(--mute);display:block;margin-top:8px}
-.ph-txt .row{display:flex;gap:40px;flex-wrap:wrap;margin-bottom:30px}
+.ph-txt .row{display:flex;gap:40px;flex-wrap:wrap;margin:26px 0 30px}
+.ph-txt .big{font-size:clamp(48px,6vw,80px);line-height:1}.ph-txt .big small{font-size:16px;color:var(--mute);display:block;margin-top:8px}
 @media(max-width:820px){.ph{grid-template-columns:1fr}.ph-img{aspect-ratio:4/3}}
 </style>
 <section class="ph" id="penthouse">
@@ -224,12 +290,9 @@ a{color:inherit}img{display:block;max-width:100%}
   <div class="ph-txt reveal">
     <p class="eyebrow">Only four of them</p>
     <h2>The penthouses, <span class="serif">with a garden on the roof</span></h2>
-    <div class="row">
-      <div class="big">4,230<small>sq ft of interior living</small></div>
-      <div class="big">3,162<small>sq ft private rooftop garden</small></div>
-    </div>
+    <div class="row"><div class="big" data-count="4230">4,230<small>sq ft of interior living</small></div><div class="big" data-count="3162">3,162<small>sq ft private rooftop garden</small></div></div>
     <p class="lead">Three bedrooms with dressing rooms, a 20 ft lounge, separate drawing and dining rooms and a laundry, set beneath a landscaped garden of lawns, seating and outdoor lounging above the city.</p>
-    <div class="cta" style="margin-top:28px"><button class="btn" data-open-type="ph">See the penthouse plan</button><a class="btn ghost" href="#enquire" data-type="Penthouse">Enquire</a></div>
+    <div class="cta" style="margin-top:28px"><button class="btn" data-open-type="ph">See the penthouse in 3D</button><a class="btn ghost" href="#enquire" data-type="Penthouse">Enquire</a></div>
   </div>
 </section>
 
@@ -237,45 +300,43 @@ a{color:inherit}img{display:block;max-width:100%}
 .feat{padding:clamp(80px,10vw,130px) 0;background:var(--bg)}
 .feat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
 .feat-grid article{border-radius:20px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
-.feat-grid article img{aspect-ratio:4/3;object-fit:cover;width:100%}
-.feat-grid article div{padding:20px 20px 24px}
-.feat-grid h3{font-size:22px;margin-bottom:8px}
-.feat-grid p{margin:0;color:var(--mute);font-size:15px}
-@media(max-width:1000px){.feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.feat-grid{grid-template-columns:1fr}}
+.feat-grid article div.im{aspect-ratio:4/3;overflow:hidden}
+.feat-grid article img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.feat-grid article:hover img{transform:scale(1.06)}
+.feat-grid article>div:last-child{padding:20px 20px 24px}
+.feat-grid h3{font-size:22px;margin-bottom:8px}.feat-grid p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:1000px){.feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.feat-grid{grid-template-columns:1fr}}
 </style>
 <section class="feat" id="living">
   <div class="wrap">
     <div class="reveal"><p class="eyebrow">Living at Skyline</p><h2>Safe, connected <span class="serif">and quietly grand</span></h2></div>
     <div class="feat-grid">
-      <article class="reveal"><img src="ext-night-sm.jpg" alt="" loading="lazy"><div><h3>24/7 gated security</h3><p>A gated community with round-the-clock security, safe and sound every moment.</p></div></article>
-      <article class="reveal"><img src="ext-entrance-sm.jpg" alt="" loading="lazy"><div><h3>Two grand entrances</h3><p>Two residential entrances open onto spacious ground-floor lobbies, with lifts running 24/7.</p></div></article>
-      <article class="reveal"><img src="ext-aerial-day-sm.jpg" alt="" loading="lazy"><div><h3>Basement parking</h3><p>Two basement levels of parking, reached by a separate vehicle ramp away from the entrances.</p></div></article>
-      <article class="reveal"><img src="roof-garden.jpg" alt="" loading="lazy"><div><h3>Rooftop gardens</h3><p>Landscaped rooftops with relaxing seating, BBQ and bonfire spaces for a serene escape.</p></div></article>
+      <article class="reveal"><div class="im"><img src="ext-night-sm.jpg" alt="" loading="lazy"></div><div><h3>24/7 gated security</h3><p>A gated community with round-the-clock security, safe and sound every moment.</p></div></article>
+      <article class="reveal"><div class="im"><img src="ext-entrance-sm.jpg" alt="" loading="lazy"></div><div><h3>Two grand entrances</h3><p>Two residential entrances open onto spacious ground-floor lobbies, with lifts running 24/7.</p></div></article>
+      <article class="reveal"><div class="im"><img src="ext-aerial-day-sm.jpg" alt="" loading="lazy"></div><div><h3>Basement parking</h3><p>Two basement levels of parking, reached by a separate vehicle ramp away from the entrances.</p></div></article>
+      <article class="reveal"><div class="im"><img src="roof-garden.jpg" alt="" loading="lazy"></div><div><h3>Rooftop gardens</h3><p>Landscaped rooftops with relaxing seating, BBQ and bonfire spaces for a serene escape.</p></div></article>
     </div>
   </div>
 </section>
 
 <style>
-.gal{padding:clamp(80px,10vw,120px) 0;background:var(--bg2)}
+.gal{background:var(--bg2);position:relative}
+.gal-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .gal-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-.arrows{display:flex;gap:8px}
-.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
-.arrows button:hover{background:var(--ink);color:#16171a}
-.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px clamp(16px,4vw,40px) 10px;scrollbar-width:thin}
-.strip button{flex:none;width:min(78vw,720px);aspect-ratio:16/10;border:0;padding:0;border-radius:20px;overflow:hidden;scroll-snap-align:center;cursor:zoom-in;position:relative;background:#000}
-.strip button.sq{width:min(60vw,460px)}
-.strip img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.strip button:hover img{transform:scale(1.04)}
-.strip span{position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:13px}
+.track{display:flex;gap:18px;padding:34px clamp(16px,4vw,40px) 12px;will-change:transform}
+.track figure{flex:none;margin:0;width:min(62vw,820px);aspect-ratio:16/10;border-radius:22px;overflow:hidden;position:relative;cursor:zoom-in;background:#000}
+.track figure.sq{width:min(38vw,480px)}
+.track img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform .2s linear}
+.track figcaption{position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:13px}
+.gal-prog{height:2px;background:#2b2c30;margin:18px clamp(16px,4vw,40px) 0;max-width:1240px}.gal-prog span{display:block;height:100%;width:0;background:var(--terra2)}
+@media(max-width:860px){.gal{height:auto!important}.gal-pin{position:relative;height:auto;padding:80px 0}.track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important}.track figure{width:82vw;scroll-snap-align:center}.track figure.sq{width:64vw}.track img{transform:none}.gal-prog{display:none}}
 </style>
 <section class="gal" id="gallery">
-  <div class="wrap gal-head reveal">
-    <div><p class="eyebrow">Gallery</p><h2>A closer look</h2></div>
-    <div class="arrows"><button id="gPrev" aria-label="Previous image">←</button><button id="gNext" aria-label="Next image">→</button></div>
+  <div class="gal-pin">
+    <div class="wrap gal-head"><div><p class="eyebrow">Gallery</p><h2>A closer look</h2></div><p class="tiny">All images are artist's impressions.</p></div>
+    <div class="track" id="track"></div>
+    <div class="gal-prog"><span id="galProg"></span></div>
   </div>
-  <div class="strip" id="strip" tabindex="0" aria-label="Gallery images"></div>
-  <p class="wrap tiny" style="margin-top:12px">All images are artist's impressions. Final finishes and specifications are subject to the agreed scope.</p>
 </section>
 
 <style>
@@ -283,55 +344,46 @@ a{color:inherit}img{display:block;max-width:100%}
 .loc-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center;margin-top:40px}
 .map{border-radius:22px;overflow:hidden;background:#17191d;border:1px solid var(--line)}
 .map svg{display:block;width:100%;height:auto}
-.near{display:grid;gap:0}
+.map .draw{stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 2.4s ease}
+.map.in .draw{stroke-dashoffset:0}
+.map .fade{opacity:0;transition:opacity 1s 1.2s}.map.in .fade{opacity:1}
 .near div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .near span{color:var(--mute);text-align:right}
-@media(max-width:860px){.loc-grid{grid-template-columns:1fr}}
-@keyframes ping{0%{r:8;opacity:.9}100%{r:34;opacity:0}}
+@keyframes ping{0%{r:8;opacity:.9}100%{r:40;opacity:0}}
 .ping{animation:ping 2.2s ease-out infinite}
+@media(max-width:860px){.loc-grid{grid-template-columns:1fr}}
 </style>
 <section class="loc" id="location">
   <div class="wrap">
     <div class="reveal"><p class="eyebrow">Location</p><h2>Airport Road, <span class="serif">Askari 10</span></h2><p class="lead" style="margin-top:14px">On Airport Road beside the Lahore Ring Road (L‑20), next to Allama Iqbal International Airport and inside the Askari community.</p></div>
     <div class="loc-grid">
-      <div class="map reveal">
+      <div class="map reveal" id="map">
         <svg viewBox="0 0 800 560" role="img" aria-label="Schematic map: Askari Skyline on Airport Road next to Askari 10 Sector F and Allama Iqbal International Airport">
           <rect width="800" height="560" fill="#17191d"/>
-          <g fill="#202329">
-            <rect x="60" y="40" width="380" height="170" rx="10"/><rect x="200" y="250" width="270" height="150" rx="10"/><rect x="590" y="40" width="190" height="480" rx="10"/>
-          </g>
-          <g stroke="#262a31" stroke-width="1">
-            <path d="M80 70h340M80 100h340M80 130h340M80 160h340M80 190h340M220 280h230M220 310h230M220 340h230M220 370h230M620 80h140M620 140h140M620 200h140M620 260h140M620 320h140M620 380h140M620 440h140"/>
-          </g>
+          <g fill="#202329"><rect x="60" y="40" width="380" height="170" rx="10"/><rect x="200" y="250" width="270" height="150" rx="10"/><rect x="590" y="40" width="190" height="480" rx="10"/></g>
+          <g stroke="#262a31"><path d="M80 70h340M80 100h340M80 130h340M80 160h340M80 190h340M220 280h230M220 310h230M220 340h230M220 370h230M620 80h140M620 140h140M620 200h140M620 260h140M620 320h140M620 380h140M620 440h140"/></g>
           <path d="M40 560 L250 330" stroke="#2c3038" stroke-width="44" stroke-linecap="round"/>
           <path d="M40 560 L250 330" stroke="#3a3f48" stroke-width="2" stroke-dasharray="14 12"/>
           <rect x="70" y="430" width="140" height="80" rx="8" fill="#23262c"/>
           <rect x="518" y="0" width="44" height="560" fill="#2a2d33"/>
-          <path d="M540 0v560" stroke="#d9b36a" stroke-width="2" stroke-dasharray="16 14" opacity=".8"/>
+          <path class="draw" d="M540 0v560" stroke="#d9b36a" stroke-width="2.5"/>
           <rect x="494" y="0" width="14" height="560" fill="#24272d"/>
+          <path class="draw" d="M468 232 C 480 300, 520 330, 540 360 L 540 470 C 520 500, 300 470, 210 470" stroke="#d98b86" stroke-width="3" fill="none" stroke-linecap="round"/>
           <g font-family="Jost, sans-serif" font-size="15" fill="#a9a39b">
-            <text x="250" y="130" text-anchor="middle">Askari X</text>
-            <text x="335" y="330" text-anchor="middle">Sector F</text>
-            <text x="685" y="290" text-anchor="middle">Block O · Rohi Nala</text>
+            <text x="250" y="130" text-anchor="middle">Askari X</text><text x="335" y="330" text-anchor="middle">Sector F</text><text x="685" y="290" text-anchor="middle">Block O · Rohi Nala</text>
             <text x="140" y="475" text-anchor="middle">Allama Iqbal</text><text x="140" y="495" text-anchor="middle">Int'l Airport</text>
             <text transform="translate(578 470) rotate(-90)" fill="#d9b36a">Airport Road · Ring Road L‑20</text>
             <text transform="translate(490 160) rotate(-90)" font-size="12">Service road</text>
+            <text class="fade" x="380" y="460" fill="#d98b86" font-size="14">To the airport</text>
           </g>
-          <g transform="translate(468 232)">
-            <circle class="ping" r="10" fill="none" stroke="#d98b86" stroke-width="2"/>
-            <circle r="9" fill="#c36d6a" stroke="#fff" stroke-width="3"/>
-          </g>
+          <g transform="translate(468 232)"><circle class="ping" r="10" fill="none" stroke="#d98b86" stroke-width="2"/><circle r="9" fill="#c36d6a" stroke="#fff" stroke-width="3"/></g>
           <g transform="translate(330 205)"><rect width="122" height="40" rx="20" fill="#f3eee8"/><text x="61" y="26" text-anchor="middle" font-family="Jost, sans-serif" font-size="16" fill="#17181b">Askari Skyline</text></g>
           <g transform="translate(740 520)" font-family="Jost, sans-serif"><circle r="18" fill="none" stroke="#5a5d64"/><path d="M0 -12 L6 6 L0 2 L-6 6Z" fill="#f3eee8"/><text y="-24" text-anchor="middle" fill="#a9a39b" font-size="12">N</text></g>
         </svg>
       </div>
       <div class="reveal">
         <div class="near">
-          <div>Allama Iqbal International Airport<span>Next door</span></div>
-          <div>Lahore Ring Road (L‑20)<span>On the doorstep</span></div>
-          <div>Lahore Cantonment<span>Nearby</span></div>
-          <div>Askari 10 community, schools, parks<span>Walkable</span></div>
-          <div>Dining, groceries and medical care<span>Close by</span></div>
+          <div>Allama Iqbal International Airport<span>Next door</span></div><div>Lahore Ring Road (L‑20)<span>On the doorstep</span></div><div>Lahore Cantonment<span>Nearby</span></div><div>Askari 10 community, schools, parks<span>Walkable</span></div><div>Dining, groceries and medical care<span>Close by</span></div>
         </div>
         <p class="tiny" style="margin:16px 0 22px">Site: 31°31′40″ N, 74°25′25″ E. Map is a simplified schematic, not to scale.</p>
         <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=31.52789,74.42358" target="_blank" rel="noopener">Open in Google Maps ↗</a>
@@ -354,7 +406,7 @@ a{color:inherit}img{display:block;max-width:100%}
     <div class="reveal"><p class="eyebrow">The film</p><h2>Askari Skyline <span class="serif">in motion</span></h2></div>
     <div class="film-box reveal">
       <video id="video" src="askari-skyline-film.mp4" poster="film-poster.jpg" preload="none" playsinline controls></video>
-      <button class="cover" id="cover" aria-label="Play the film"><img src="film-poster.jpg" alt=""><i><svg width="30" height="30" viewBox="0 0 24 24" fill="#17181b"><path d="M7 4.5v15l13-7.5z"/></svg></i><b>Project film · 1:18</b></button>
+      <button class="cover" id="cover" aria-label="Play the film"><img src="film-poster.jpg" alt="" loading="lazy"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="#17181b"><path d="M7 4.5v15l13-7.5z"/></svg></i><b>Project film · 1:18</b></button>
     </div>
   </div>
 </section>
@@ -362,27 +414,16 @@ a{color:inherit}img{display:block;max-width:100%}
 <style>
 .inv{padding:clamp(70px,9vw,110px) 0;background:var(--terra);color:#fff}
 .inv .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
-.inv .eyebrow{color:#fff;opacity:.85}
-.inv p.lead{color:rgba(255,255,255,.88)}
-.inv ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.inv li{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:17px}
-.inv li b{display:block;font-weight:500}
+.inv .eyebrow{color:#fff;opacity:.85}.inv p.lead{color:rgba(255,255,255,.9)}
+.inv ul{list-style:none;margin:0;padding:0}
+.inv li{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:17px}.inv li b{display:block;font-weight:500}
 .inv .btn{background:#fff;border-color:#fff;color:#16171a;margin-top:26px}.inv .btn:hover{background:#16171a;border-color:#16171a;color:#fff}
 @media(max-width:820px){.inv .wrap{grid-template-columns:1fr}}
 </style>
 <section class="inv" id="investors">
   <div class="wrap">
-    <div class="reveal">
-      <p class="eyebrow">For investors</p>
-      <h2>A complete residential block, <span class="serif">open for discussion</span></h2>
-      <p class="lead" style="margin-top:16px">Optimus Construction welcomes investors for the Askari Skyline portfolio of 108 residences. Request the investor proposal for the area schedule, building organisation and commercial framework.</p>
-      <a class="btn" href="#enquire" data-role="Investor">Request the investor proposal</a>
-    </div>
-    <ul class="reveal">
-      <li><b>108 residences, 5 types</b>3 bed, 3 bed with study, 3 bed with terrace, 4 bed and penthouse</li>
-      <li><b>Prime Airport Road frontage</b>A sought-after address beside the airport and Ring Road</li>
-      <li><b>Developer &amp; partner</b>Optimus Construction (Pvt) Ltd with the Army Housing Directorate</li>
-    </ul>
+    <div class="reveal"><p class="eyebrow">For investors</p><h2>A complete residential block, <span class="serif">open for discussion</span></h2><p class="lead" style="margin-top:16px">Optimus Construction welcomes investors for the Askari Skyline portfolio of 108 residences. Request the investor proposal for the area schedule, building organisation and commercial framework.</p><a class="btn" href="#enquire" data-role="Investor">Request the investor proposal</a></div>
+    <ul class="reveal"><li><b>108 residences, 5 types</b>3 bed, 3 bed with study, 3 bed with terrace, 4 bed and penthouse</li><li><b>Prime Airport Road frontage</b>A sought-after address beside the airport and Ring Road</li><li><b>Developer &amp; partner</b>Optimus Construction (Pvt) Ltd with the Army Housing Directorate</li></ul>
   </div>
 </section>
 
@@ -390,29 +431,22 @@ a{color:inherit}img{display:block;max-width:100%}
 .enq{padding:clamp(80px,10vw,130px) 0;background:var(--bg)}
 .enq-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);margin-top:40px;align-items:start}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:clamp(20px,3vw,34px);border-radius:24px;background:var(--card)}
-label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
-label.full{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}label.full{grid-column:1/-1}
 input,select,textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px Jost,sans-serif}
 textarea{min-height:110px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--terra2)}
-.seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg label{display:block;cursor:pointer}
-.seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
-.seg input:checked+span{background:var(--ink);color:#16171a;border-color:var(--ink)}
-.seg input:focus-visible+span{outline:2px solid var(--terra2);outline-offset:2px}
+.segr{display:flex;gap:6px;flex-wrap:wrap}.segr label{display:block;cursor:pointer}
+.segr input{position:absolute;opacity:0;width:1px;height:1px}
+.segr span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.segr input:checked+span{background:var(--ink);color:#16171a;border-color:var(--ink)}
+.segr input:focus-visible+span{outline:2px solid var(--terra2);outline-offset:2px}
 form .actions{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.done{grid-column:1/-1;display:none;padding:18px;border-radius:16px;background:var(--bg);border:1px solid var(--terra)}
-.done.show{display:block}
+.done{grid-column:1/-1;display:none;padding:18px;border-radius:16px;background:var(--bg);border:1px solid var(--terra)}.done.show{display:block}
 .done pre{white-space:pre-wrap;font:14px/1.5 Jost,sans-serif;color:#d6d0c8;margin:10px 0 14px}
 .err{color:#ff9d93;font-size:14px;grid-column:1/-1;margin:0;min-height:1em}
 .contact{display:grid;gap:14px}
-.contact a.wa{display:flex;gap:14px;align-items:center;padding:20px;border-radius:20px;background:#1f5135;text-decoration:none}
-.contact a.wa b{display:block;font-weight:500;font-size:18px}
-.ccard{padding:20px;border-radius:20px;border:1px solid var(--line)}
-.ccard h3{font-size:16px;font-weight:500;margin-bottom:6px}
-.ccard p{margin:0;color:var(--mute);font-size:15px}
-.ccard a{text-decoration:none;color:var(--ink)}
+.contact a.wa{display:flex;gap:14px;align-items:center;padding:20px;border-radius:20px;background:#1f5135;text-decoration:none}.contact a.wa b{display:block;font-weight:500;font-size:18px}
+.ccard{padding:20px;border-radius:20px;border:1px solid var(--line)}.ccard h3{font-size:16px;font-weight:500;margin-bottom:6px}.ccard p{margin:0;color:var(--mute);font-size:15px}.ccard a{text-decoration:none;color:var(--ink)}
 @media(max-width:860px){.enq-grid{grid-template-columns:1fr}form{grid-template-columns:1fr}}
 </style>
 <section class="enq" id="enquire">
@@ -423,8 +457,8 @@ form .actions{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:
         <label>Your name<input id="fName" name="name" autocomplete="name" required></label>
         <label>Phone / WhatsApp<input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="03xx xxxxxxx" required></label>
         <label class="full">Email (optional)<input id="fEmail" name="email" type="email" autocomplete="email"></label>
-        <div class="full" style="grid-column:1/-1"><div style="font-size:14px;color:var(--mute);margin-bottom:6px">I am</div>
-          <div class="seg" role="radiogroup" aria-label="I am">
+        <div style="grid-column:1/-1"><div style="font-size:14px;color:var(--mute);margin-bottom:6px">I am</div>
+          <div class="segr" role="radiogroup" aria-label="I am">
             <label><input type="radio" name="role" id="rBuyer" value="Buyer" checked><span>Looking to buy</span></label>
             <label><input type="radio" name="role" id="rInvestor" value="Investor"><span>An investor</span></label>
             <label><input type="radio" name="role" id="rAgent" value="Agent"><span>A property agent</span></label>
@@ -441,9 +475,7 @@ form .actions{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:
         </div>
       </form>
       <div class="contact reveal">
-        <a class="wa" href="https://wa.me/923062342345?text=Hello%2C%20I%27m%20interested%20in%20Askari%20Skyline%20Apartments." target="_blank" rel="noopener">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
-          <span><b>Chat on WhatsApp</b>0306‑2342345</span></a>
+        <a class="wa" href="https://wa.me/923062342345?text=Hello%2C%20I%27m%20interested%20in%20Askari%20Skyline%20Apartments." target="_blank" rel="noopener"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span><b>Chat on WhatsApp</b>0306‑2342345</span></a>
         <div class="ccard"><h3>Head office, Lahore</h3><p>149‑B, Commercial Phase 8, DHA, Lahore<br><a href="tel:+924232179797">042‑32179797</a> · <a href="tel:+923062342345">0306‑2342345</a></p></div>
         <div class="ccard"><h3>Site office</h3><p>Airport Road, Askari 10, Lahore</p></div>
         <div class="ccard"><h3>Regional office, Islamabad</h3><p>Islamabad Corporate Centre, 784/75 Golra Road<br><a href="tel:+92515495619">051‑5495619</a> · <a href="tel:+923082342345">0308‑2342345</a></p></div>
@@ -456,64 +488,33 @@ form .actions{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:
 <style>
 footer{padding:60px 0 40px;background:#0c0d0f;color:var(--mute);font-size:14px}
 footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:start}
-footer img{height:120px;width:auto}
-footer p{margin:0 0 10px;max-width:80ch}
-footer nav{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:18px}
-footer nav a{text-decoration:none;color:var(--ink)}
-.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .25s}
-.fab:hover{transform:scale(1.07)}
+footer img{height:120px;width:auto}footer p{margin:0 0 10px;max-width:80ch}
+footer nav{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:18px}footer nav a{text-decoration:none;color:var(--ink)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .25s}.fab:hover{transform:scale(1.07)}
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(1200px,94vw);width:100%}
+dialog::backdrop{background:rgba(8,9,11,.86);backdrop-filter:blur(6px)}
+.lb{position:relative}.lb img{width:100%;max-height:84vh;object-fit:contain;border-radius:16px}.lb p{text-align:center;color:var(--mute);margin:10px 0 0}
+.lb button{position:absolute;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer}
+.lb .x{top:12px;right:12px}.lb .l{left:12px;top:45%}.lb .r{right:12px;top:45%}
 @media(max-width:600px){footer .wrap{grid-template-columns:1fr}footer img{height:90px}}
 </style>
 <footer>
   <div class="wrap">
-    <img src="logo-light.png" alt="Askari Skyline logo">
+    <img src="logo-light.png" alt="Askari Skyline logo" loading="lazy">
     <div>
       <nav><a href="#building">The building</a><a href="#residences">Residences</a><a href="#gallery">Gallery</a><a href="#location">Location</a><a href="#enquire">Enquire</a><a href="https://www.instagram.com/askariskyline/" target="_blank" rel="noopener">Instagram ↗</a></nav>
       <p>Askari Skyline Apartments, Airport Road, Askari 10, Lahore. A project by Optimus Construction (Pvt) Ltd.</p>
-      <p>All images are artist's impressions and interiors are representative. Areas are indicative and subject to final confirmation against approved drawings. Prices on request. Nothing on this site is an offer or a guarantee of returns.</p>
+      <p>All images are artist's impressions and interiors are representative. The 3D model, sun path and dollhouse views are simplified illustrations. Areas are indicative and subject to final confirmation against approved drawings. Prices on request. Nothing on this site is an offer or a guarantee of returns.</p>
       <p>© <span id="yr">2026</span> Optimus Construction (Pvt) Ltd</p>
     </div>
   </div>
 </footer>
 <a class="fab" href="https://wa.me/923062342345" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
-
-<style>
-dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(1100px,94vw);width:100%}
-dialog::backdrop{background:rgba(8,9,11,.82);backdrop-filter:blur(6px)}
-.room{border-radius:24px;overflow:hidden;background:#141518;border:1px solid rgba(255,255,255,.1)}
-.room-img{position:relative;aspect-ratio:16/9;background:#0c0d0f}
-.room-img img{width:100%;height:100%;object-fit:cover}
-.room-img .none{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);text-align:center;padding:30px}
-.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer;z-index:2}
-.nav-img{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:18px;cursor:pointer}
-.nav-img.l{left:14px}.nav-img.r{right:14px}
-.dots{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px}
-.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}.dots i.on{background:#fff}
-.room-bar{display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between;padding:18px 22px}
-.room-bar small{color:var(--mute);font-size:13px}
-.room-bar h3{font-size:26px}
-.room-bar .r{display:flex;gap:8px;align-items:center}
-.room-bar .sq{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.lb img{width:100%;max-height:86vh;object-fit:contain;border-radius:16px}
-.lb p{text-align:center;color:var(--mute);margin:10px 0 0}
-@media(max-width:600px){.room-img{aspect-ratio:4/3}.room-bar h3{font-size:22px}}
-</style>
-<dialog id="roomDlg" aria-label="Room view">
-  <div class="room">
-    <div class="room-img" id="roomImg"></div>
-    <div class="room-bar">
-      <div><small id="roomRes"></small><h3 id="roomName"></h3><small id="roomSize"></small></div>
-      <div class="r"><button class="sq" id="roomPrev" aria-label="Previous room">←</button><button class="sq" id="roomNext" aria-label="Next room">→</button><a class="btn" href="#enquire" id="roomBook">Book a viewing</a></div>
-    </div>
-  </div>
-</dialog>
-<dialog id="lbDlg" class="lb" aria-label="Image viewer">
-  <div style="position:relative"><button class="x" id="lbX" aria-label="Close">×</button><button class="nav-img l" id="lbPrev" aria-label="Previous">←</button><button class="nav-img r" id="lbNext" aria-label="Next">→</button><img id="lbImg" alt=""></div><p id="lbCap"></p>
-</dialog>
+<dialog id="lbDlg" aria-label="Image viewer"><div class="lb"><img id="lbImg" alt=""><button class="x" id="lbX" aria-label="Close">×</button><button class="l" id="lbPrev" aria-label="Previous">←</button><button class="r" id="lbNext" aria-label="Next">→</button></div><p id="lbCap" style="text-align:center;color:var(--mute)"></p></dialog>
 
 <script>
 {
-const IMG = n => `${n}.jpg`;
+const IMG = n => n + '.jpg';
 const TYPES = [
   {id:'3b', name:'3 Bed Residence', tab:'3 Bed', area:'2,734 – 2,806', units:60, beds:3, floors:'Ground – 12th', plan:'plan-3bed',
    desc:'Three bedrooms with attached bathrooms, a long lounge, a formal drawing and dining room and a separate kitchen with its own terrace.',
@@ -534,94 +535,112 @@ const TYPES = [
   {id:'ph', name:'Penthouse', tab:'Penthouse', area:'4,230', extra:'+ 3,162 sq ft rooftop garden', units:4, beds:3, floors:'Penthouse level', plan:'plan-penthouse',
    desc:'Expansive interiors beneath a private, landscaped rooftop garden with city skyline views. Made for entertaining, or for quiet evenings outdoors.',
    feats:['Private rooftop garden, 3,162 sq ft','Three bedrooms with dressing rooms','Lounge 20′3″ × 20′0″','Separate drawing and dining rooms','Laundry, servant room and 8′9″ balcony'],
-   rooms:[[48,30,'Lounge','20′3″ × 20′0″',['lounge-2']],[48,66,'Drawing room','18′9½″ × 14′5″',['dining-3']],[25,62,'Dining','13′9″ × 14′5″',['dining-2']],[63,22,'Master bedroom','14′0″ × 20′0″',['3b-bed-4']],[27,22,'Bedroom','13′0″ × 19′0″',['3b-bed-1']],[9,40,'Bedroom','16′8″ × 13′3″',['guest-bed']],[75,32,'Dressing room','8′10½″ × 9′7½″',null],[78,57,'Kitchen','15′1½″ × 11′11″',['kitchen-1']],[11,85,'Bathroom','11′7½″ × 10′0″',['4b-bath-2']],[50,6,'Rooftop garden','3,162 sq ft, above the residence',['roof-garden','roof-aerial']]]}
+   rooms:[[48,30,'Lounge','20′3″ × 20′0″',['lounge-2']],[48,66,'Drawing room','18′9½″ × 14′5″',['dining-3']],[25,62,'Dining','13′9″ × 14′5″',['dining-2']],[63,22,'Master bedroom','14′0″ × 20′0″',['3b-bed-4']],[27,22,'Bedroom','13′0″ × 19′0″',['3b-bed-1']],[9,40,'Bedroom','16′8″ × 13′3″',['guest-bed']],[75,32,'Dressing room','8′10½″ × 9′7½″',null],[78,57,'Kitchen','15′1½″ × 11′11″',['kitchen-1']],[11,85,'Bathroom','11′7½″ × 10′0″',['4b-bath-2']],[50,4,'Rooftop garden','3,162 sq ft above the residence',['roof-garden','roof-aerial']]]}
 ];
 const ENQ = {'3b':'3 Bed','3bs':'3 Bed with Study','3bt':'3 Bed with Terrace','4b':'4 Bed','ph':'Penthouse'};
-window.SKY = {TYPES, ENQ};
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.SKY = Object.assign(window.SKY || {}, {TYPES, ENQ, esc, reduce});
+
+/* preloader: hero images */
+{
+  const ims = [$('hDusk'), $('hNight')]; let n = 0;
+  const done = () => { $('pre').classList.add('done'); };
+  const tick = () => { n++; $('preBar').style.width = (n / ims.length * 100) + '%'; if (n >= ims.length) setTimeout(done, 350); };
+  ims.forEach(im => im.complete ? tick() : (im.addEventListener('load', tick, {once:true}), im.addEventListener('error', tick, {once:true})));
+  setTimeout(done, 5000);
+}
 
 /* header */
 const top = $('top'), menuBtn = $('menuBtn'), nav = $('nav');
-const onScroll = () => top.classList.toggle('solid', scrollY > 40);
-addEventListener('scroll', onScroll, {passive:true}); onScroll();
 menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
 nav.addEventListener('click', e => { if (e.target.tagName === 'A') nav.classList.remove('open'); });
-const secs = ['building','residences','gallery','location','film','enquire'].map(id => $(id));
 const navObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
-secs.forEach(s => navObs.observe(s));
-
-/* reveal */
+['building','residences','gallery','location','film','enquire'].forEach(id => navObs.observe($(id)));
 const revObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } }), {threshold:.12});
-document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+document.querySelectorAll('.reveal,#map').forEach(el => revObs.observe(el));
 
-/* residences */
-let cur = TYPES[0], roomIdx = 0, imgIdx = 0;
-const tabs = $('tabs'), planIn = $('planIn'), info = $('info');
-tabs.innerHTML = TYPES.map(t => `<button role="tab" data-t="${t.id}">${t.tab}</button>`).join('');
-function showType(id){
-  cur = TYPES.find(t => t.id === id) || TYPES[0];
-  tabs.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === cur.id); b.setAttribute('aria-selected', b.dataset.t === cur.id); });
-  planIn.innerHTML = `<img src="${cur.plan}.jpg" alt="${esc(cur.name)} floor plan">` +
-    cur.rooms.map((r,i) => `<button class="hs${r[4]?'':' noimg'}" style="left:${r[0]}%;top:${r[1]}%" data-r="${i}" data-l="${esc(r[2])}" aria-label="${esc(r[2])}">+</button>`).join('');
-  info.innerHTML = `<p class="eyebrow">${cur.units} residences · ${esc(cur.floors)}</p><h3>${esc(cur.name)}</h3>
-    <div class="area">${cur.area} <small>sq ft${cur.extra ? ' ' + esc(cur.extra) : ''}</small></div><p class="tiny">Indicative area, subject to final confirmation</p>
-    <div class="facts"><div><b>${cur.beds}</b>Bedrooms</div><div><b>${cur.units}</b>On the building</div><div><b>On request</b>Price</div></div>
-    <p style="color:#d6d0c8;margin:0 0 18px">${esc(cur.desc)}</p>
-    <ul>${cur.feats.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
-    <div class="cta"><a class="btn terra" href="#enquire" data-type="${ENQ[cur.id]}">Enquire about this residence</a><button class="btn ghost" data-r="0">Step inside</button></div>
-    <div class="rooms">${cur.rooms.map((r,i) => `<button class="chip" data-r="${i}">${esc(r[2])}</button>`).join('')}</div>`;
+/* scroll-lit intro text: wrap words */
+const lit = $('lit');
+(function wrap(node){ [...node.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) f.append(w); else { const s = document.createElement('span'); s.textContent = w; f.append(s); } }); c.replaceWith(f); } else if (c.nodeType === 1 && !c.matches('span:not(.t)')) wrap(c); }); })(lit);
+lit.querySelectorAll('.t').forEach(t => { t.classList.add('t'); });
+const words = [...lit.querySelectorAll('span')].filter(s => !s.classList.contains('t') || !s.querySelector('span'));
+
+/* scroll-driven effects */
+const hero = $('hero'), dusk = $('hDusk'), night = $('hNight'), meter = $('meter'), cuePct = $('cuePct'), cueTxt = $('cueTxt'), hTime = $('hTime'), sHint = $('sHint');
+const gal = $('gallery'), track = $('track'), galProg = $('galProg');
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const fmt = h => { const H = Math.floor(h), M = Math.round((h - H) * 60); const hh = ((H + 11) % 12) + 1; return `${hh}:${String(M).padStart(2,'0')} ${H >= 12 && H < 24 ? 'pm' : 'am'}`; };
+let galLen = 0;
+function sizeGal(){
+  if (innerWidth <= 860) { gal.style.height = ''; return; }
+  galLen = Math.max(0, track.scrollWidth - innerWidth);
+  gal.style.height = (innerHeight + galLen) + 'px';
 }
-tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showType(b.dataset.t); });
-const dlg = $('roomDlg');
-function drawRoom(){
-  const r = cur.rooms[roomIdx], imgs = r[4] || [];
-  imgIdx = Math.min(imgIdx, Math.max(imgs.length - 1, 0));
-  $('roomImg').innerHTML = `<button class="x" id="roomX" aria-label="Close">×</button>` + (imgs.length
-    ? `<img src="${IMG(imgs[imgIdx])}" alt="${esc(r[2])}, artist's impression">` + (imgs.length > 1 ? `<button class="nav-img l" data-i="-1" aria-label="Previous image">←</button><button class="nav-img r" data-i="1" aria-label="Next image">→</button><div class="dots">${imgs.map((_,i)=>`<i class="${i===imgIdx?'on':''}"></i>`).join('')}</div>` : '')
-    : `<div class="none"><div><div style="font-size:22px;color:var(--ink);margin-bottom:6px">${esc(r[2])}</div>Render coming soon. Ask our team for the latest visuals.</div></div>`);
-  $('roomRes').textContent = cur.name + (imgs.length ? ' · representative interior' : '');
-  $('roomName').textContent = r[2];
-  $('roomSize').textContent = r[3];
-  $('roomBook').dataset.type = ENQ[cur.id];
+function onScroll(){
+  const y = scrollY, vh = innerHeight;
+  top.classList.toggle('solid', y > 40);
+  // hero dusk -> night
+  const r = hero.getBoundingClientRect();
+  const p = clamp(-r.top / (r.height - vh));
+  const n = smooth(.12, .7, p);
+  night.style.opacity = n;
+  const sc = 1 + p * .1;
+  dusk.style.transform = night.style.transform = `scale(${sc})`;
+  meter.style.width = (n * 100) + '%';
+  cuePct.textContent = n < .05 ? 'Dusk' : n > .95 ? 'Lights on' : Math.round(n * 100) + '% lit';
+  cueTxt.textContent = n > .95 ? 'Askari Skyline after dark' : 'Scroll to switch on the lights';
+  hTime.textContent = fmt(18 + 40/60 + n * 1.5) + ' · Airport Road';
+  sHint.style.opacity = p > .05 ? 0 : 1;
+  // lit words
+  const lr = lit.getBoundingClientRect();
+  const lp = clamp((vh * .85 - lr.top) / (lr.height + vh * .35));
+  const k = Math.round(lp * words.length);
+  words.forEach((w, i) => w.classList.toggle('on', i < k));
+  // gallery horizontal
+  if (innerWidth > 860) {
+    const g = gal.getBoundingClientRect();
+    const gp = clamp(-g.top / Math.max(1, galLen));
+    track.style.transform = `translate3d(${-gp * galLen}px,0,0)`;
+    galProg.style.width = (gp * 100) + '%';
+    track.querySelectorAll('img').forEach((im, i) => { const b = im.parentElement.getBoundingClientRect(); const c = (b.left + b.width / 2 - innerWidth / 2) / innerWidth; im.style.transform = `scale(1.12) translateX(${-c * 6}%)`; });
+  }
 }
-function openRoom(i){ roomIdx = i; imgIdx = 0; drawRoom(); if (!dlg.open) dlg.showModal(); }
-document.addEventListener('click', e => {
-  const r = e.target.closest('[data-r]'); if (r && (planIn.contains(r) || info.contains(r))) openRoom(+r.dataset.r);
-  const o = e.target.closest('[data-open-type]'); if (o) { showType(o.dataset.openType); $('residences').scrollIntoView(); }
-});
-dlg.addEventListener('click', e => {
-  if (e.target === dlg || e.target.id === 'roomX') dlg.close();
-  const n = e.target.closest('[data-i]'); if (n) { const L = cur.rooms[roomIdx][4].length; imgIdx = (imgIdx + +n.dataset.i + L) % L; drawRoom(); }
-});
-$('roomPrev').onclick = () => { roomIdx = (roomIdx - 1 + cur.rooms.length) % cur.rooms.length; imgIdx = 0; drawRoom(); };
-$('roomNext').onclick = () => { roomIdx = (roomIdx + 1) % cur.rooms.length; imgIdx = 0; drawRoom(); };
-$('roomBook').onclick = () => dlg.close();
-dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') $('roomNext').click(); if (e.key === 'ArrowLeft') $('roomPrev').click(); });
-showType('3b');
-window.SKY.showType = id => { showType(id); $('residences').scrollIntoView(); };
+let ticking = false;
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } }, {passive:true});
+addEventListener('resize', () => { sizeGal(); onScroll(); });
+
+/* count-up */
+const cObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting || reduce) return; cObs.unobserve(e.target);
+  const el = e.target, to = +el.dataset.count, first = el.firstChild, t0 = performance.now();
+  const step = t => { const k = clamp((t - t0) / 1400); const v = Math.round(to * (1 - (1 - k) ** 3)); first.textContent = v.toLocaleString('en-US'); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}), {threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el => cObs.observe(el));
 
 /* gallery */
-const G = [['ext-night-street','Airport Road at night'],['ext-dusk','Dusk from the boulevard'],['ext-aerial-day','Aerial view with rooftop gardens'],['ext-entrance','Arrival canopies'],['4b-lounge-1','4 Bed lounge'],['3b-bed-4','Bedroom suite'],['kitchen-1','Kitchen'],['ext-evening','Evening façade'],['dining-1','Drawing & dining'],['ext-aerial-night','The block by night'],['4b-bath-2','Master bathroom'],['roof-garden','Penthouse rooftop garden'],['ext-night','Under the stars']];
-const strip = $('strip');
-strip.innerHTML = G.map((g,i) => `<button data-g="${i}"${/^ext|roof/.test(g[0])?'':' class="sq"'}><img src="${IMG(g[0].startsWith('ext') ? g[0] + '-sm' : g[0])}" alt="${esc(g[1])}" loading="lazy"><span>${esc(g[1])}</span></button>`).join('');
-const step = d => strip.scrollBy({left: d * strip.clientWidth * .7, behavior:'smooth'});
-$('gPrev').onclick = () => step(-1); $('gNext').onclick = () => step(1);
-strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
-const lb = $('lbDlg'); let gi = 0;
-const drawLb = () => { $('lbImg').src = IMG(G[gi][0]); $('lbImg').alt = G[gi][1]; $('lbCap').textContent = G[gi][1] + ' · artist\'s impression'; };
-strip.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) { gi = +b.dataset.g; drawLb(); lb.showModal(); } });
+const G = [['ext-night-street','Airport Road at night'],['ext-dusk','Dusk from the boulevard'],['4b-lounge-1','4 Bed lounge'],['ext-aerial-day','Aerial view with rooftop gardens'],['3b-bed-4','Bedroom suite'],['ext-entrance','Arrival canopies'],['kitchen-1','Kitchen'],['ext-evening','Evening façade'],['dining-1','Drawing & dining'],['ext-aerial-night','The block by night'],['4b-bath-2','Master bathroom'],['roof-garden','Penthouse rooftop garden'],['ext-night','Under the stars']];
+track.innerHTML = G.map((g, i) => `<figure data-g="${i}"${/^ext|roof/.test(g[0]) ? '' : ' class="sq"'} tabindex="0" role="button" aria-label="${esc(g[1])}"><img src="${g[0].startsWith('ext') ? g[0] + '-sm.jpg' : IMG(g[0])}" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join('');
+const lb = $('lbDlg'); let lbList = [], li = 0;
+const drawLb = () => { $('lbImg').src = IMG(lbList[li][0]); $('lbImg').alt = lbList[li][1]; $('lbCap').textContent = lbList[li][1] + " · artist's impression"; };
+const openLb = (list, i) => { lbList = list; li = i; drawLb(); lb.showModal(); };
+window.SKY.openLb = openLb;
+track.addEventListener('click', e => { const f = e.target.closest('[data-g]'); if (f) openLb(G, +f.dataset.g); });
+track.addEventListener('keydown', e => { if (e.key === 'Enter') { const f = e.target.closest('[data-g]'); if (f) openLb(G, +f.dataset.g); } });
 $('lbX').onclick = () => lb.close();
-$('lbPrev').onclick = () => { gi = (gi - 1 + G.length) % G.length; drawLb(); };
-$('lbNext').onclick = () => { gi = (gi + 1) % G.length; drawLb(); };
+$('lbPrev').onclick = () => { li = (li - 1 + lbList.length) % lbList.length; drawLb(); };
+$('lbNext').onclick = () => { li = (li + 1) % lbList.length; drawLb(); };
 lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') $('lbNext').click(); if (e.key === 'ArrowLeft') $('lbPrev').click(); });
+addEventListener('load', () => { sizeGal(); onScroll(); });
+sizeGal(); onScroll();
 
 /* film */
 const video = $('video'), cover = $('cover');
-const playFilm = () => { cover.remove(); video.play().catch(()=>{}); };
-cover.onclick = playFilm;
-$('heroPlay').onclick = () => { $('film').scrollIntoView(); setTimeout(() => { if (document.body.contains(cover)) playFilm(); }, 650); };
+cover.onclick = () => { cover.remove(); video.play().catch(() => {}); };
 
 /* enquiry */
 document.addEventListener('click', e => {
@@ -629,21 +648,18 @@ document.addEventListener('click', e => {
   if (a.dataset.type) $('fType').value = a.dataset.type;
   if (a.dataset.role) { const r = document.querySelector(`input[name=role][value=${a.dataset.role}]`); if (r) r.checked = true; if (a.dataset.role === 'Investor') $('fType').value = 'Whole portfolio'; }
 });
-const form = $('form');
-let msgText = '';
+const form = $('form'); let msgText = '';
 form.addEventListener('submit', e => {
   e.preventDefault();
   const name = $('fName').value.trim(), phone = $('fPhone').value.trim();
-  if (!name || phone.replace(/\D/g,'').length < 10) { $('err').textContent = !name ? 'Please add your name.' : 'Please add a phone number we can reach you on.'; return; }
+  if (!name || phone.replace(/\D/g, '').length < 10) { $('err').textContent = !name ? 'Please add your name.' : 'Please add a phone number we can reach you on.'; return; }
   $('err').textContent = '';
   const role = form.querySelector('input[name=role]:checked').value;
-  msgText = `Hello, I'm interested in Askari Skyline Apartments.\n\nName: ${name}\nPhone: ${phone}` + ($('fEmail').value.trim() ? `\nEmail: ${$('fEmail').value.trim()}` : '') +
-    `\nI am: ${role}\nResidence: ${$('fType').value}\nPlease contact me by: ${$('fPref').value}` + ($('fMsg').value.trim() ? `\n\n${$('fMsg').value.trim()}` : '');
+  msgText = `Hello, I'm interested in Askari Skyline Apartments.\n\nName: ${name}\nPhone: ${phone}` + ($('fEmail').value.trim() ? `\nEmail: ${$('fEmail').value.trim()}` : '') + `\nI am: ${role}\nResidence: ${$('fType').value}\nPlease contact me by: ${$('fPref').value}` + ($('fMsg').value.trim() ? `\n\n${$('fMsg').value.trim()}` : '');
   $('preview').textContent = msgText;
   $('waSend').href = 'https://wa.me/923062342345?text=' + encodeURIComponent(msgText);
   $('mailSend').href = 'mailto:askariskyline@gmail.com?subject=' + encodeURIComponent('Askari Skyline enquiry: ' + name) + '&body=' + encodeURIComponent(msgText);
-  $('done').classList.add('show');
-  $('done').scrollIntoView({block:'nearest'});
+  $('done').classList.add('show'); $('done').scrollIntoView({block:'nearest'});
 });
 $('copyMsg').onclick = async () => { try { await navigator.clipboard.writeText(msgText); $('copyMsg').textContent = 'Copied'; } catch { $('copyMsg').textContent = 'Copy not available'; } };
 $('yr').textContent = new Date().getFullYear();
@@ -651,19 +667,19 @@ $('yr').textContent = new Date().getFullYear();
 </script>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+
 <script type="module">
+/* ---------- THE BUILDING: sun, lights, floors, matcher ---------- */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 {
 const $ = id => document.getElementById(id);
 const host = $('three'), stage = $('stage'), tip = $('tip'), rail = $('rail'), panel = $('panel');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const coarse = matchMedia('(pointer: coarse)').matches;
-
-/* level data from the architectural floor schedule */
-const LEVELS = [];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, coarse = matchMedia('(pointer: coarse)').matches;
 const ord = n => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
 const NAME = i => i === 0 ? 'Ground floor' : i === 13 ? 'Penthouse level' : ord(i) + ' floor';
+const TN = {'3b':'3 Bed','3bs':'3 Bed + Study','3bt':'3 Bed + Terrace','4b':'4 Bed','ph':'Penthouse'};
+const LEVELS = [];
 for (let i = 0; i <= 13; i++) {
   let types, note;
   if (i <= 3) { types = ['3b','3bs']; note = 'Three bedroom homes and three bedrooms with a study.'; }
@@ -673,60 +689,54 @@ for (let i = 0; i <= 13; i++) {
   if (i === 0) note = 'Two residential entrances and lobbies, with ' + note.charAt(0).toLowerCase() + note.slice(1);
   LEVELS.push({i, name: NAME(i), short: i === 0 ? 'G' : i === 13 ? 'PH' : String(i), types, note});
 }
-const BASE = [{i:-1,name:'Basement 1',short:'B1',types:[],note:'Residents\' parking and services, reached by a separate vehicle ramp.'},{i:-2,name:'Basement 2',short:'B2',types:[],note:'Further parking and service areas below Basement 1.'}];
-const TN = {'3b':'3 Bed','3bs':'3 Bed + Study','3bt':'3 Bed + Terrace','4b':'4 Bed','ph':'Penthouse'};
-
+const BASE = [{i:-1,name:'Basement 1',short:'B1',types:[],note:"Residents' parking and services, reached by a separate vehicle ramp."},{i:-2,name:'Basement 2',short:'B2',types:[],note:'Further parking and service areas below Basement 1.'}];
 rail.innerHTML = [...LEVELS].reverse().map(l => `<button data-l="${l.i}" aria-label="${l.name}">${l.short}</button>`).join('') + '<hr>' + BASE.map(b => `<button data-l="${b.i}" aria-label="${b.name}">${b.short}</button>`).join('');
-const allChips = () => Object.entries(TN).map(([k,v]) => `<button class="chip" data-type-open="${k}">${v}</button>`).join('');
-$('panelChips').innerHTML = allChips();
-panel.addEventListener('click', e => { const b = e.target.closest('[data-type-open]'); if (b) window.SKY?.showType(b.dataset.typeOpen); if (e.target.closest('[data-reset]')) select(null); });
 
-/* scene */
+/* renderer & scene */
 const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 host.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0x4a3b55, 230, 560);
 const camera = new THREE.PerspectiveCamera(34, 1, 1, 2000);
-camera.position.set(118, 46, 150);
+const camTo = new THREE.Vector3(120, 52, 150);
+camera.position.set(240, 120, 300);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0, 22, 0);
-controls.enableDamping = true; controls.dampingFactor = .06;
-controls.enablePan = false; controls.minDistance = 95; controls.maxDistance = 330;
-controls.maxPolarAngle = 1.47; controls.minPolarAngle = .25;
-controls.autoRotate = !reduce; controls.autoRotateSpeed = .45;
-if (coarse) { controls.enableZoom = false; controls.enabled = false; renderer.domElement.style.touchAction = 'pan-y'; }
+Object.assign(controls, {enableDamping:true, dampingFactor:.06, enablePan:false, enableZoom:false, minDistance:90, maxDistance:330, maxPolarAngle:1.47, minPolarAngle:.2, autoRotate:!reduce, autoRotateSpeed:.4});
+if (coarse) { controls.enabled = false; renderer.domElement.style.touchAction = 'pan-y'; $('touchRot').hidden = false; }
 
 const hemi = new THREE.HemisphereLight(0x9fb0d6, 0x2a2420, .75); scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xffc49a, 1.6); sun.position.set(-120, 90, 140);
-sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-Object.assign(sun.shadow.camera, {left:-110, right:110, top:110, bottom:-60, near:10, far:500}); scene.add(sun);
-const fill = new THREE.DirectionalLight(0x7f8cc8, .45); fill.position.set(140, 60, -120); scene.add(fill);
+const sun = new THREE.DirectionalLight(0xffc49a, 1.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left:-130, right:130, top:130, bottom:-90, near:10, far:700}); sun.shadow.bias = -.0005;
+scene.add(sun, sun.target);
+const fill = new THREE.DirectionalLight(0x7f8cc8, .35); fill.position.set(140, 60, -120); scene.add(fill);
 
-/* facade textures: one per level so the lights vary */
-function facade(seed, lit){
-  const W = 512, H = 64, c = document.createElement('canvas'), e = document.createElement('canvas');
-  c.width = e.width = W; c.height = e.height = H;
-  const g = c.getContext('2d'), ge = e.getContext('2d');
-  g.fillStyle = '#41444a'; g.fillRect(0,0,W,H);
-  ge.fillStyle = '#000'; ge.fillRect(0,0,W,H);
-  let s = seed * 9301 + 49297; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+/* facade textures: base map + three nested stages of lit windows */
+function facade(seed, frac){
+  const W = 512, H = 64; let s = seed * 9301 + 49297; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = '#44474d'; g.fillRect(0, 0, W, H);
+  const wins = [];
   for (let x = 0; x < W; x += 32) {
-    const on = rnd() < lit, warm = rnd();
-    g.fillStyle = on ? (warm < .7 ? '#ffd29c' : '#fff0d8') : '#1b2230';
-    g.fillRect(x + 4, 10, 24, 46);
-    if (on) { ge.fillStyle = warm < .7 ? '#ffb46a' : '#ffe2b8'; ge.fillRect(x + 4, 10, 24, 46); }
-    g.fillStyle = '#5a5d63'; g.fillRect(x + 15, 10, 2, 46);
+    const r = rnd(), warm = rnd();
+    wins.push([x, r, warm]);
+    g.fillStyle = '#263040'; g.fillRect(x + 4, 10, 24, 46);
+    g.fillStyle = 'rgba(160,185,215,.22)'; g.fillRect(x + 4, 10, 24, 18);
+    g.fillStyle = '#5c5f66'; g.fillRect(x + 15, 10, 2, 46);
   }
   g.fillStyle = '#2d2f34'; g.fillRect(0, 56, W, 8);
-  const t = new THREE.CanvasTexture(c), te = new THREE.CanvasTexture(e);
-  for (const x of [t, te]) { x.wrapS = x.wrapT = THREE.RepeatWrapping; x.repeat.set(2.4, 1); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 4; }
-  return [t, te];
+  const tex = t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2.4, 1); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+  const ems = frac.map(f => {
+    const e = document.createElement('canvas'); e.width = W; e.height = H; const ge = e.getContext('2d');
+    ge.fillStyle = '#000'; ge.fillRect(0, 0, W, H);
+    wins.forEach(([x, r, warm]) => { if (r < f) { ge.fillStyle = warm < .7 ? '#ffb46a' : '#ffe2b8'; ge.fillRect(x + 4, 10, 24, 46); } });
+    return tex(new THREE.CanvasTexture(e));
+  });
+  return [tex(new THREE.CanvasTexture(c)), ems];
 }
 
 const GROUND_H = 5.2, LH = 3.5;
@@ -734,184 +744,389 @@ const yOf = i => i === 0 ? 0 : GROUND_H + (i - 1) * LH;
 const hOf = i => i === 0 ? GROUND_H : LH;
 const FP = [[-27, 0, 30, 24], [0, 0, 24, 15], [27, 0, 30, 24]];
 const FP_PH = [[-28, -2, 20, 15], [28, -2, 20, 15]];
-const slabMatBase = new THREE.MeshStandardMaterial({color:0xe9e5df, roughness:.7});
 const finMat = new THREE.MeshStandardMaterial({color:0xdcd7d0, roughness:.6});
 const glassMat = new THREE.MeshStandardMaterial({color:0x9fb3c8, roughness:.15, metalness:.3, transparent:true, opacity:.35});
+const box = (w, h, d, m) => { const me = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); me.castShadow = me.receiveShadow = true; return me; };
 const building = new THREE.Group(); scene.add(building);
 const levels = [], pickables = [];
-const box = (w, h, d, m) => { const me = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); me.castShadow = me.receiveShadow = true; return me; };
-
 for (let i = 0; i <= 13; i++) {
-  const grp = new THREE.Group(); grp.userData = {i, lift:0};
-  const [map, em] = facade(i + 3, i === 0 ? .8 : .38);
-  const wall = new THREE.MeshStandardMaterial({color:0xffffff, map, emissiveMap:em, emissive:0xffffff, emissiveIntensity:.7, roughness:.75});
-  const slab = slabMatBase.clone();
+  const grp = new THREE.Group(); grp.userData = {lift:0};
+  const [map, ems] = facade(i + 3, i === 0 ? [.4, .6, .8] : [.14, .3, .48]);
+  const wall = new THREE.MeshStandardMaterial({color:0xffffff, map, emissiveMap:ems[2], emissive:0xffffff, emissiveIntensity:0, roughness:.72});
+  const slab = new THREE.MeshStandardMaterial({color:0xe9e5df, roughness:.7, emissive:0x000000});
   const fp = i === 13 ? FP_PH : FP, y = yOf(i), h = hOf(i);
   for (const [x, z, w, d] of fp) {
     const m = box(w, h - .45, d, wall); m.position.set(x, y + (h - .45) / 2, z); m.userData.level = i; grp.add(m); pickables.push(m);
     const s = box(w + 1.6, .45, d + 2.8, slab); s.position.set(x, y + h - .225, z); s.userData.level = i; grp.add(s); pickables.push(s);
-    if (i !== 13 && d > 16) for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-      const f = box(.7, h, 1.2, finMat); f.position.set(x + sx * (w / 2 - 3.5), y + h / 2, z + sz * (d / 2 + .9)); grp.add(f);
-    }
+    if (i !== 13 && d > 16) for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const f = box(.7, h, 1.2, finMat); f.position.set(x + sx * (w / 2 - 3.5), y + h / 2, z + sz * (d / 2 + .9)); grp.add(f); }
   }
-  if (i > 0 && i < 13) for (const [x, z, w, d] of [FP[0], FP[2]]) for (const sz of [-1, 1]) {
-    const g2 = box(w - 9, 1.05, .12, glassMat); g2.castShadow = false; g2.position.set(x, y + .55, z + sz * (d / 2 + 1.3)); grp.add(g2);
-  }
+  if (i > 0 && i < 13) for (const [x, z, w, d] of [FP[0], FP[2]]) for (const sz of [-1, 1]) { const g2 = box(w - 9, 1.05, .12, glassMat); g2.castShadow = false; g2.position.set(x, y + .55, z + sz * (d / 2 + 1.3)); grp.add(g2); }
   building.add(grp);
-  levels.push({grp, wall, slab, mats:[wall, slab]});
+  levels.push({grp, wall, slab, ems});
 }
-/* roof: gardens + curved canopies */
-const roofY = yOf(13);
+const roofY = yOf(13), roofGrp = levels[13].grp;
 const grass = new THREE.MeshStandardMaterial({color:0x4f7a46, roughness:1});
 const canopyMat = new THREE.MeshStandardMaterial({color:0xf2efea, roughness:.4, side:THREE.DoubleSide, transparent:true, opacity:.92});
-const roofGrp = levels[13].grp;
 for (const [x, z, w, d] of [FP[0], FP[2]]) { const g3 = box(w - 2, .3, d - 2, grass); g3.position.set(x, roofY + .15, z); roofGrp.add(g3); }
 const mid = box(22, .3, 13, grass); mid.position.set(0, roofY + .15, 0); roofGrp.add(mid);
-for (const x of [-28, 0, 28]) {
-  const c = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, x === 0 ? 20 : 12, 24, 1, true, 0, Math.PI), canopyMat);
-  c.rotation.z = Math.PI / 2; c.rotation.y = x === 0 ? Math.PI / 2 : 0;
-  c.position.set(x, roofY + (x === 0 ? 1 : LH + 1.2), x === 0 ? 0 : 6); c.scale.set(1, 1, .55); c.castShadow = true; roofGrp.add(c);
-}
-const hub = new THREE.Mesh(new THREE.CylinderGeometry(.9, .9, .3, 12), new THREE.MeshStandardMaterial({color:0x9ad4e6, emissive:0x3aa8c9, emissiveIntensity:.6}));
-for (const p of [[-36, 5], [-20, 5], [20, 5], [36, 5]]) { const t = hub.clone(); t.position.set(p[0], roofY + LH + .2, p[1]); roofGrp.add(t); }
-/* entrance arches */
+for (const x of [-28, 0, 28]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, x === 0 ? 20 : 12, 24, 1, true, 0, Math.PI), canopyMat); c.rotation.z = Math.PI / 2; c.rotation.y = x === 0 ? Math.PI / 2 : 0; c.position.set(x, roofY + (x === 0 ? 1 : LH + 1.2), x === 0 ? 0 : 6); c.scale.set(1, 1, .55); c.castShadow = true; roofGrp.add(c); }
+const poolMat = new THREE.MeshStandardMaterial({color:0x9ad4e6, emissive:0x3aa8c9, emissiveIntensity:.4});
+for (const p of [[-36, 5], [-20, 5], [20, 5], [36, 5]]) { const t = new THREE.Mesh(new THREE.CylinderGeometry(.9, .9, .3, 12), poolMat); t.position.set(p[0], roofY + LH + .2, p[1]); roofGrp.add(t); }
 const archMat = new THREE.MeshStandardMaterial({color:0xf4f1ec, roughness:.4});
-for (const x of [-27, 27]) for (let k = 0; k < 3; k++) {
-  const a = new THREE.Mesh(new THREE.TorusGeometry(5, .28, 8, 32, Math.PI), archMat);
-  a.position.set(x, 1.2, 16 + k * 3); a.castShadow = true; levels[0].grp.add(a);
-}
+for (const x of [-27, 27]) for (let k = 0; k < 3; k++) { const a = new THREE.Mesh(new THREE.TorusGeometry(5, .28, 8, 32, Math.PI), archMat); a.position.set(x, 1.2, 16 + k * 3); a.castShadow = true; levels[0].grp.add(a); }
+const basements = [-1, -2].map(k => { const m = box(96, 3, 36, new THREE.MeshStandardMaterial({color:0xc36d6a, transparent:true, opacity:.3, emissive:0xc36d6a, emissiveIntensity:.35, depthWrite:false})); m.castShadow = false; m.position.set(0, k * 3.6 - .2, 0); m.visible = false; scene.add(m); return m; });
 
-/* basement ghosts */
-const bMat = new THREE.MeshStandardMaterial({color:0xc36d6a, transparent:true, opacity:.0, emissive:0xc36d6a, emissiveIntensity:.35, depthWrite:false});
-const basements = [-1, -2].map(k => { const m = box(96, 3, 36, bMat.clone()); m.castShadow = false; m.position.set(0, k * 3.6 - .2, 0); m.visible = false; scene.add(m); return m; });
-
-/* ground, roads, trees, lamps, context */
-const groundMat = new THREE.MeshStandardMaterial({color:0x23262c, roughness:1, transparent:true, opacity:1});
+/* ground & context */
+const groundMat = new THREE.MeshStandardMaterial({color:0x2a2d33, roughness:1, transparent:true, opacity:1});
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), groundMat); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 const flat = (w, d, color, x, z, y = .05) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({color, roughness:.95})); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; scene.add(m); return m; };
-flat(1400, 22, 0x17181c, 0, 52); flat(1400, 7, 0x1c1d21, 0, 34); flat(110, 14, 0x2c2e33, 0, 22);
-flat(1400, 6, 0x2f4a31, 0, 40, .06); flat(160, 30, 0x2f4a31, 0, -30, .06);
+flat(1400, 22, 0x1b1c20, 0, 52); flat(1400, 7, 0x202125, 0, 34); flat(110, 14, 0x34363b, 0, 22);
+flat(1400, 6, 0x3a5a3b, 0, 40, .06); flat(160, 30, 0x3a5a3b, 0, -30, .06);
+const tmp = new THREE.Object3D();
 const dash = new THREE.InstancedMesh(new THREE.BoxGeometry(5, .05, .35), new THREE.MeshBasicMaterial({color:0xd9b36a}), 120);
-const tmp = new THREE.Object3D(); let n = 0;
-for (let x = -600; x < 600 && n < 120; x += 10) { tmp.position.set(x, .1, 52); tmp.updateMatrix(); dash.setMatrixAt(n++, tmp.matrix); }
-scene.add(dash);
+for (let k = 0; k < 120; k++) { tmp.position.set(-600 + k * 10, .1, 52); tmp.updateMatrix(); dash.setMatrixAt(k, tmp.matrix); } scene.add(dash);
 const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(.25, .35, 3.2, 6), new THREE.MeshStandardMaterial({color:0x3b2f25}), 90);
-const crowns = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(3.2, 1), new THREE.MeshStandardMaterial({color:0x2f5536, roughness:1, flatShading:true}), 90);
+const crowns = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(3.2, 1), new THREE.MeshStandardMaterial({color:0x335c3a, roughness:1, flatShading:true}), 90);
 crowns.castShadow = true; let t = 0;
 const tree = (x, z, s) => { tmp.position.set(x, 1.6 * s, z); tmp.scale.setScalar(s); tmp.rotation.set(0, x, 0); tmp.updateMatrix(); trunks.setMatrixAt(t, tmp.matrix); tmp.position.y = 4.6 * s; tmp.updateMatrix(); crowns.setMatrixAt(t, tmp.matrix); t++; };
 for (let x = -150; x <= 150 && t < 60; x += 11) tree(x + (x % 3), 40, .9 + ((x * 7) % 5) / 12);
 for (let x = -70; x <= 70 && t < 76; x += 14) tree(x, -24, 1);
 for (let z = -20; z <= 25 && t < 90; z += 11) { tree(-58, z, 1.1); tree(58, z, 1.1); }
 trunks.count = crowns.count = t; scene.add(trunks, crowns);
-const lampHead = new THREE.InstancedMesh(new THREE.SphereGeometry(.45, 8, 8), new THREE.MeshBasicMaterial({color:0xffd9a0}), 40);
+const lampMat = new THREE.MeshBasicMaterial({color:0xffd9a0});
+const lampHead = new THREE.InstancedMesh(new THREE.SphereGeometry(.45, 8, 8), lampMat, 40);
 const poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(.12, .12, 7, 5), new THREE.MeshStandardMaterial({color:0x55575c}), 40);
-for (let k = 0; k < 40; k++) { const x = -390 + k * 20; tmp.scale.setScalar(1); tmp.rotation.set(0,0,0); tmp.position.set(x, 3.5, 44.5); tmp.updateMatrix(); poles.setMatrixAt(k, tmp.matrix); tmp.position.y = 7.1; tmp.updateMatrix(); lampHead.setMatrixAt(k, tmp.matrix); }
+tmp.scale.setScalar(1); tmp.rotation.set(0, 0, 0);
+for (let k = 0; k < 40; k++) { tmp.position.set(-390 + k * 20, 3.5, 44.5); tmp.updateMatrix(); poles.setMatrixAt(k, tmp.matrix); tmp.position.y = 7.1; tmp.updateMatrix(); lampHead.setMatrixAt(k, tmp.matrix); }
 scene.add(lampHead, poles);
 const ctx = new THREE.Group(); scene.add(ctx);
 [[-150,-110,30,60,40],[-90,-150,40,90,30],[10,-170,50,50,40],[110,-140,34,110,34],[180,-90,40,46,50],[-210,-40,40,36,60],[220,10,36,30,46],[-40,-230,60,70,40],[160,-230,50,130,40]].forEach(([x,z,w,h,d], k) => {
-  const [m, e] = facade(40 + k, .28); m.repeat.set(w / 12, h / 3.5); e.repeat.copy(m.repeat);
-  const b = box(w, h, d, new THREE.MeshStandardMaterial({color:0x6c7180, map:m, emissiveMap:e, emissive:0xffffff, emissiveIntensity:.35, roughness:.9}));
-  b.position.set(x, h / 2, z); ctx.add(b);
+  const [m, ems] = facade(40 + k, [.3]); m.repeat.set(w / 12, h / 3.5); ems[0].repeat.copy(m.repeat);
+  const b = box(w, h, d, new THREE.MeshStandardMaterial({color:0x9a9fa9, map:m, emissiveMap:ems[0], emissive:0xffffff, emissiveIntensity:0, roughness:.9}));
+  b.scale.y = .6; b.position.set(x * 1.6, h * .3, z * 1.7); ctx.add(b);
 });
 
-/* sizing + render loop */
-function size(){ const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < 700 ? 46 : 34;
-  if (w > 900) camera.setViewOffset(w, h, -w * .1, -h * .1, w, h); else camera.clearViewOffset();
-  camera.updateProjectionMatrix(); }
-const ro = new ResizeObserver(size); ro.observe(host); size();
+/* sun & sky */
+const LAT = 31.53 * Math.PI / 180;
+let tod = 16.6, dec = -23.44;
+const SKY = [ // elevation (deg) -> [top, mid, horizon, fog]
+  [-12, '#04060c', '#0a0e1c', '#161c30', '#0f1424'],
+  [-5,  '#0f1528', '#2a2c4c', '#6b4f66', '#3a3048'],
+  [0,   '#1b2546', '#5a4e72', '#d08a6a', '#7a5a62'],
+  [8,   '#4d6fa6', '#9b93b0', '#f1b88a', '#b09088'],
+  [25,  '#4f86c9', '#88b0dc', '#d8e4ee', '#aebccd'],
+  [60,  '#3f7cc6', '#7eaedf', '#dbe7f2', '#b5c4d6']];
+const hex = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+const mix = (a, b, k) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2,'0')).join(''); };
+function skyAt(e){ for (let i = 0; i < SKY.length - 1; i++) { const [e0, ...a] = SKY[i], [e1, ...b] = SKY[i + 1]; if (e <= e1 || i === SKY.length - 2) { const k = Math.min(1, Math.max(0, (e - e0) / (e1 - e0))); return a.map((c, j) => mix(c, b[j], k)); } } }
+const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+let lightsLevel = -1;
+function applySun(){
+  const H = (tod - 12) * 15 * Math.PI / 180, d = dec * Math.PI / 180;
+  const E = -Math.cos(d) * Math.sin(H), N = Math.sin(d) * Math.cos(LAT) - Math.cos(d) * Math.cos(H) * Math.sin(LAT), U = Math.sin(d) * Math.sin(LAT) + Math.cos(d) * Math.cos(H) * Math.cos(LAT);
+  const el = Math.asin(U) * 180 / Math.PI;
+  const dir = new THREE.Vector3(N, Math.max(U, .02), E).normalize();
+  sun.position.copy(dir).multiplyScalar(320); sun.target.position.set(0, 0, 0);
+  const day = sm(-3, 12, el);
+  sun.intensity = day * (1.1 + 1.7 * Math.max(0, Math.sin(el * Math.PI / 180)));
+  sun.color.set(mix('#ff9a5c', '#fff4e6', sm(2, 35, el)));
+  hemi.intensity = .18 + .9 * sm(-8, 25, el);
+  hemi.color.set(mix('#5a6a9a', '#bcd0ee', sm(-4, 30, el)));
+  fill.intensity = .15 + .3 * day;
+  const [tp, md, hz, fg] = skyAt(el);
+  stage.style.background = `linear-gradient(180deg, ${tp} 0%, ${md} 34%, ${hz} 58%, ${fg} 66%, #15161a 100%)`;
+  scene.fog.color.set(fg);
+  const L = 1 - sm(-5, 7, el);
+  const stageN = L < .12 ? -1 : L < .45 ? 0 : L < .8 ? 1 : 2;
+  if (stageN !== lightsLevel) { lightsLevel = stageN; levels.forEach(l => { if (stageN >= 0) { l.wall.emissiveMap = l.ems[stageN]; } l.wall.needsUpdate = true; }); }
+  levels.forEach(l => l.wall.emissiveIntensity = stageN < 0 ? 0 : .45 + .3 * L);
+  ctx.children.forEach(b => b.material.emissiveIntensity = .5 * L);
+  lampMat.color.set(L > .3 ? '#ffd9a0' : '#8a8f99');
+  poolMat.emissiveIntensity = .2 + .8 * L;
+  const ac = $('clock'); ac.textContent = fmt(tod);
+  ac.title = el > 0 ? `Sun ${Math.round(el)}° above the horizon` : 'After sunset';
+  kick();
+}
+const fmt = h => { h = ((h % 24) + 24) % 24; const H = Math.floor(h), M = Math.round((h - H) * 60) % 60; return `${((H + 11) % 12) + 1}:${String(M).padStart(2,'0')} ${H >= 12 ? 'pm' : 'am'}`; };
+$('tod').addEventListener('input', e => { tod = +e.target.value; stopPlay(); applySun(); });
+$('sun').querySelectorAll('[data-dec]').forEach(b => b.onclick = () => { dec = +b.dataset.dec; $('sun').querySelectorAll('[data-dec]').forEach(x => x.classList.toggle('on', x === b)); applySun(); });
+let playing = false;
+function stopPlay(){ playing = false; $('play').textContent = '▶ Play a day'; $('play').classList.remove('on'); $('play').setAttribute('aria-pressed','false'); }
+$('play').onclick = () => { if (playing) return stopPlay(); playing = true; if (tod > 22.5) tod = 5.5; $('play').textContent = '❚❚ Pause'; $('play').classList.add('on'); $('play').setAttribute('aria-pressed','true'); kick(); };
+
+/* sizing */
+function size(){ const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < 700 ? 46 : 32;
+  if (w > 860) camera.setViewOffset(w, h, -w * .06, -h * .04, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); kick(); }
+new ResizeObserver(size).observe(host);
 $('loading').remove();
 
-let selected = null, hovered = null, running = false, visible = false;
+/* selection, hover, matcher */
+let selected = null, hovered = null, matches = new Set(), mode = 'floors';
 const targetT = new THREE.Vector3(0, 22, 0);
-function tint(i, mode){
+function paint(i){
   const L = levels[i]; if (!L) return;
-  const c = mode === 'sel' ? 0xe39a92 : mode === 'hov' ? 0xf0c7c1 : 0xffffff;
-  L.wall.color.setHex(c); L.slab.color.setHex(mode === 'sel' ? 0xc36d6a : mode === 'hov' ? 0xe8b5ae : 0xe9e5df);
+  const sel = i === selected, hov = i === hovered, mt = matches.has(i);
+  L.wall.color.set(sel ? '#e39a92' : hov ? '#f0c7c1' : mt ? '#f2b9b2' : '#ffffff');
+  L.slab.color.set(sel ? '#c36d6a' : mt ? '#d98b86' : hov ? '#e8b5ae' : '#e9e5df');
+  L.slab.emissive.set(mt && !sel ? '#5a1f1c' : '#000000');
 }
-function select(i){
-  if (selected !== null && selected >= 0) tint(selected, null);
-  selected = i;
-  basements.forEach((b, k) => { b.visible = i === -(k + 1) || (i !== null && i < 0); b.material.opacity = i === -(k + 1) ? .75 : .25; });
+const allPaint = () => levels.forEach((_, i) => paint(i));
+const altTxt = i => i < 0 ? 'Below ground' : `≈ ${Math.round(yOf(i) + 1.2)} m`;
+function panelFloors(){
+  const L = selected === null ? null : selected >= 0 ? LEVELS[selected] : BASE[-selected - 1];
+  if (!L) {
+    panel.innerHTML = `<small>Askari Skyline · Ground + 13</small><h3>The whole building</h3><p>108 residences across five types. Tap a floor on the model or in the list to lift the levels above it.</p><div class="chips">${Object.entries(TN).map(([k, v]) => `<button class="chip" data-type-open="${k}">${v}</button>`).join('')}</div>`;
+  } else {
+    panel.innerHTML = `<small>${selected >= 0 ? 'Level ' + L.short : 'Below ground'}</small><h3>${L.name}</h3>${selected >= 0 ? `<div class="alt"><b>${altTxt(selected)}</b><span>above Airport Road, approx.</span></div>` : ''}<p>${L.note}</p><div class="chips">${L.types.map(k => `<button class="chip" data-type-open="${k}">Walk through the ${TN[k]}</button>`).join('')}<button class="chip" data-reset>Whole building</button></div>`;
+  }
+}
+const ans = {beds:null, extra:null, height:null};
+const QS = [['beds','Bedrooms',[['3','3'],['4','4']]],['extra','Something extra?',[['study','A study'],['terrace','A private terrace'],['roof','A rooftop garden'],['none','Not needed']]],['height','How high?',[['low','Lower floors'],['mid','Middle'],['high','Higher up']]]];
+function recommend(){
+  const {beds, extra, height} = ans;
+  let type, floors, note = '';
+  if (extra === 'roof') { type = 'ph'; floors = [13]; }
+  else if (extra === 'study') { type = '3bs'; floors = [0,1,2,3]; }
+  else if (extra === 'terrace') { type = '3bt'; floors = [10]; }
+  else if (beds === '4') { type = '4b'; floors = [4,5,6,7,8,9,11,12]; }
+  else { type = '3b'; floors = [...Array(13).keys()]; }
+  if (beds === '4' && type !== '4b' && extra !== 'none') note = 'This type has three bedrooms, the closest match to what you picked.';
+  const band = {low:[0,4], mid:[5,8], high:[9,13]}[height];
+  if (band) { const f = floors.filter(x => x >= band[0] && x <= band[1]); if (f.length) floors = f; else note = (note ? note + ' ' : '') + `Available on ${floors.length > 1 ? 'floors ' + LEVELS[floors[0]].short + '–' + LEVELS[floors[floors.length - 1]].short : LEVELS[floors[0]].name} only.`; }
+  return {type, floors, note};
+}
+function panelFind(){
+  const ready = ans.beds && ans.extra && ans.height;
+  let html = `<small>Find my home · three quick questions</small><h3>What do you need?</h3>` + QS.map(([k, lab, opts]) => `<div class="q"><div>${lab}</div><div class="chips">${opts.map(([v, t]) => `<button class="chip${ans[k] === v ? ' on' : ''}" data-q="${k}" data-v="${v}">${t}</button>`).join('')}</div></div>`).join('');
+  if (ready) {
+    const r = recommend(), T = window.SKY.TYPES.find(x => x.id === r.type);
+    matches = new Set(r.floors);
+    html += `<div class="res-card"><small>Your match</small><b>${T.name}</b><span class="tiny">${T.area} sq ft · ${r.floors.length} matching floor${r.floors.length > 1 ? 's' : ''} lit on the model</span>${r.note ? `<p class="tiny" style="margin:6px 0 0">${r.note}</p>` : ''}<div class="chips" style="margin-top:10px"><button class="chip on" data-type-open="${r.type}">Walk through it in 3D</button><a class="chip" href="#enquire" data-type="${window.SKY.ENQ[r.type]}" style="display:inline-flex;align-items:center;text-decoration:none">Enquire</a></div></div>`;
+  } else matches = new Set();
+  panel.innerHTML = html;
+  rail.querySelectorAll('button').forEach(b => b.classList.toggle('match', matches.has(+b.dataset.l)));
+  allPaint(); kick();
+}
+function setMode(m){
+  mode = m; document.querySelectorAll('.modes button').forEach(b => { b.classList.toggle('on', b.dataset.mode === m); b.setAttribute('aria-selected', b.dataset.mode === m); });
+  if (m === 'find') { select(null, true); panelFind(); } else { matches = new Set(); rail.querySelectorAll('button').forEach(b => b.classList.remove('match')); allPaint(); panelFloors(); }
+}
+document.querySelector('.modes').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
+panel.addEventListener('click', e => {
+  const q = e.target.closest('[data-q]'); if (q) { ans[q.dataset.q] = q.dataset.v; panelFind(); return; }
+  const b = e.target.closest('[data-type-open]'); if (b) { window.SKY.openType?.(b.dataset.typeOpen); return; }
+  if (e.target.closest('[data-reset]')) select(null);
+});
+function select(i, quiet){
+  const prev = selected; selected = i;
+  if (prev !== null && prev >= 0) paint(prev);
+  basements.forEach((b, k) => { b.visible = i !== null && i < 0; b.material.opacity = i === -(k + 1) ? .75 : .25; });
   groundMat.opacity = i !== null && i < 0 ? .35 : 1;
   levels.forEach((L, k) => L.grp.userData.lift = (i !== null && i >= 0 && k > i) ? 16 : 0);
-  if (i !== null && i >= 0) { tint(i, 'sel'); targetT.set(0, yOf(i) + 2, 0); }
-  else if (i !== null) targetT.set(0, -4, 0); else targetT.set(0, 22, 0);
+  if (i !== null && i >= 0) { paint(i); targetT.set(0, yOf(i) + 2, 0); } else if (i !== null) targetT.set(0, -4, 0); else targetT.set(0, 22, 0);
   rail.querySelectorAll('button').forEach(b => b.classList.toggle('on', i !== null && +b.dataset.l === i));
-  if (innerWidth > 760) $('building').classList.toggle('sel', i !== null);
-  const L = i === null ? null : (i >= 0 ? LEVELS[i] : BASE[-i - 1]);
-  if (!L) {
-    panel.innerHTML = `<small>Askari Skyline · Ground + 13</small><h3>The whole building</h3><p>108 residences across five types, two basements of parking and four penthouses with private rooftop gardens at the top.</p><div class="chips">${allChips()}</div>`;
-  } else {
-    panel.innerHTML = `<small>${i >= 0 ? 'Level ' + L.short + ' · residences on this floor' : 'Below ground'}</small><h3>${L.name}</h3><p>${L.note}</p><div class="chips">${L.types.map(k => `<button class="chip" data-type-open="${k}">See ${TN[k]} plan</button>`).join('')}<button class="chip" data-reset>Whole building</button></div>`;
-  }
-  controls.autoRotate = false; $('tSpin').classList.remove('on'); $('tSpin').setAttribute('aria-pressed','false');
+  if (!quiet) { if (mode === 'find' && i !== null) setMode('floors'); else if (mode === 'floors') panelFloors(); }
+  if (i !== null) stopSpin();
   kick();
 }
 rail.addEventListener('click', e => { const b = e.target.closest('button'); if (b) select(+b.dataset.l === selected ? null : +b.dataset.l); });
-
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
-function pick(ev){
-  const r = renderer.domElement.getBoundingClientRect();
-  ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
-  ray.setFromCamera(ptr, camera);
-  const hit = ray.intersectObjects(pickables, false)[0];
-  return hit ? hit.object.userData.level : null;
-}
+const pick = ev => { const r = renderer.domElement.getBoundingClientRect(); ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera); const h = ray.intersectObjects(pickables, false)[0]; return h ? h.object.userData.level : null; };
 renderer.domElement.addEventListener('pointermove', ev => {
   if (ev.pointerType === 'touch') return;
   const i = pick(ev);
-  if (i !== hovered) { if (hovered !== null && hovered !== selected) tint(hovered, null); hovered = i; if (i !== null && i !== selected) tint(i, 'hov'); kick(); }
-  if (i !== null) {
-    const r = stage.getBoundingClientRect(), L = LEVELS[i];
-    tip.innerHTML = `<b>${L.name}</b><br>${L.types.map(k => TN[k]).join(' · ')}`;
-    tip.style.left = (ev.clientX - r.left) + 'px'; tip.style.top = (ev.clientY - r.top) + 'px'; tip.style.opacity = 1;
-  } else tip.style.opacity = 0;
+  if (i !== hovered) { const p = hovered; hovered = i; if (p !== null) paint(p); if (i !== null) paint(i); kick(); }
+  if (i !== null) { const r = stage.getBoundingClientRect(), L = LEVELS[i]; tip.innerHTML = `<b>${L.name}</b> · ${altTxt(i)}<br>${L.types.map(k => TN[k]).join(' · ')}`; tip.style.left = (ev.clientX - r.left) + 'px'; tip.style.top = (ev.clientY - r.top) + 'px'; tip.style.opacity = 1; } else tip.style.opacity = 0;
 });
-renderer.domElement.addEventListener('pointerleave', () => { tip.style.opacity = 0; if (hovered !== null && hovered !== selected) tint(hovered, null); hovered = null; kick(); });
+renderer.domElement.addEventListener('pointerleave', () => { tip.style.opacity = 0; const p = hovered; hovered = null; if (p !== null) paint(p); kick(); });
 let down = null;
-renderer.domElement.addEventListener('pointerdown', ev => { down = [ev.clientX, ev.clientY]; $('hint').style.opacity = 0; });
-renderer.domElement.addEventListener('pointerup', ev => {
-  if (!down || Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) > 6) return;
-  const i = pick(ev); select(i === selected ? null : i);
-});
-controls.addEventListener('start', () => { controls.autoRotate = false; $('tSpin').classList.remove('on'); });
+renderer.domElement.addEventListener('pointerdown', ev => { down = [ev.clientX, ev.clientY]; });
+renderer.domElement.addEventListener('pointerup', ev => { if (!down || Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) > 6) return; const i = pick(ev); select(i === selected ? null : i); });
+function stopSpin(){ controls.autoRotate = false; $('spin').classList.remove('on'); $('spin').setAttribute('aria-pressed','false'); }
+controls.addEventListener('start', stopSpin);
+$('spin').onclick = () => { controls.autoRotate = !controls.autoRotate; $('spin').classList.toggle('on', controls.autoRotate); $('spin').setAttribute('aria-pressed', controls.autoRotate); kick(); };
+let dist = null;
+const zoomBy = f => { const v = camera.position.clone().sub(controls.target); const d = Math.min(controls.maxDistance, Math.max(controls.minDistance, v.length() * f)); dist = d; kick(); };
+$('zin').onclick = () => zoomBy(.82); $('zout').onclick = () => zoomBy(1.2);
+$('touchRot').onclick = () => { controls.enabled = !controls.enabled; $('touchRot').classList.toggle('on', controls.enabled); renderer.domElement.style.touchAction = controls.enabled ? 'none' : 'pan-y'; };
 
-/* time of day */
-function mood(night){
-  stage.classList.toggle('night', night);
-  $('tNight').classList.toggle('on', night); $('tDusk').classList.toggle('on', !night);
-  hemi.intensity = night ? .28 : .75; sun.intensity = night ? .25 : 1.6; sun.color.setHex(night ? 0x8fa0d8 : 0xffc49a);
-  fill.intensity = night ? .25 : .45; scene.fog.color.setHex(night ? 0x141a2e : 0x4a3b55);
-  levels.forEach(L => L.wall.emissiveIntensity = night ? 1.3 : .7);
-  ctx.children.forEach(b => b.material.emissiveIntensity = night ? .8 : .35);
-  kick();
-}
-if (coarse) { const tt = $('tTouch'); tt.hidden = false; $('hint').textContent = 'Tap a floor · press Rotate to turn'; tt.onclick = () => { controls.enabled = !controls.enabled; tt.classList.toggle('on', controls.enabled); tt.textContent = controls.enabled ? 'Done' : 'Rotate'; renderer.domElement.style.touchAction = controls.enabled ? 'none' : 'pan-y'; }; }
-setTimeout(() => $('hint').style.opacity = 0, 7000);
-$('tDusk').onclick = () => mood(false); $('tNight').onclick = () => mood(true);
-$('tSpin').onclick = () => { controls.autoRotate = !controls.autoRotate; $('tSpin').classList.toggle('on', controls.autoRotate); $('tSpin').setAttribute('aria-pressed', controls.autoRotate); kick(); };
-
-const clock = new THREE.Clock(); let intro = reduce ? 1 : 0;
-const camFrom = new THREE.Vector3(240, 120, 300), camTo = camera.position.clone();
-if (!reduce) camera.position.copy(camFrom);
+/* loop */
+const clock = new THREE.Clock(); let intro = reduce ? 1 : 0, running = false, visible = false, idle = 0;
+const camFrom = camera.position.clone(); if (reduce) camera.position.copy(camTo);
 function frame(){
   if (!visible || document.hidden) { running = false; return; }
-  const dt = Math.min(clock.getDelta(), .05);
-  let moving = controls.autoRotate;
-  if (intro < 1) { intro = Math.min(1, intro + dt * .45); const e = 1 - (1 - intro) ** 3; camera.position.lerpVectors(camFrom, camTo, e); moving = true; }
+  const dt = Math.min(clock.getDelta(), .05); let moving = controls.autoRotate || playing;
+  if (intro < 1) { intro = Math.min(1, intro + dt * .45); camera.position.lerpVectors(camFrom, camTo, 1 - (1 - intro) ** 3); moving = true; }
+  if (playing) { tod += dt * 1.5; if (tod >= 23.75) { tod = 23.75; stopPlay(); } $('tod').value = tod; applySun(); }
   for (const L of levels) { const g = L.grp, d = g.userData.lift - g.position.y; if (Math.abs(d) > .01) { g.position.y += d * Math.min(1, dt * 5); moving = true; } }
   const dT = targetT.clone().sub(controls.target); if (dT.length() > .05) { controls.target.addScaledVector(dT, Math.min(1, dt * 3)); moving = true; }
+  if (dist) { const v = camera.position.clone().sub(controls.target); const L = v.length(); if (Math.abs(L - dist) > .3) { v.setLength(L + (dist - L) * Math.min(1, dt * 6)); camera.position.copy(controls.target).add(v); moving = true; } else dist = null; }
+  if (selected !== null && selected >= 0 || matches.size) { const pulse = .5 + .5 * Math.sin(performance.now() / 380); matches.forEach(i => { if (i !== selected) levels[i].slab.emissive.setRGB(.25 + .6 * pulse, .08 + .18 * pulse, .07 + .15 * pulse); }); if (matches.size) moving = true; }
   const changed = controls.update();
   renderer.render(scene, camera);
   if (moving || changed || idle > 0) { idle = Math.max(0, idle - 1); requestAnimationFrame(frame); } else running = false;
 }
-let idle = 0;
 function kick(){ idle = 30; if (!running && visible) { running = true; clock.getDelta(); requestAnimationFrame(frame); } }
 controls.addEventListener('change', kick);
-const vis = new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }, {threshold:.05});
-vis.observe(host);
+new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }, {threshold:.05}).observe(host);
 document.addEventListener('visibilitychange', kick);
-window.SKY = Object.assign(window.SKY || {}, {select});
+size(); applySun(); panelFloors();
+}
+</script>
+
+<script type="module">
+/* ---------- RESIDENCES: plan rises into a 3D dollhouse ---------- */
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+{
+const $ = id => document.getElementById(id);
+const {TYPES, ENQ, esc} = window.SKY;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, coarse = matchMedia('(pointer: coarse)').matches;
+const dh = $('dh'), pinsEl = $('pins'), tabs = $('tabs'), info = $('info'), room = $('room');
+let WALLS = null;
+try { WALLS = await (await fetch('walls.json')).json(); } catch { WALLS = null; }
+
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+dh.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, .5, 500);
+const controls = new OrbitControls(camera, renderer.domElement);
+Object.assign(controls, {enableDamping:true, dampingFactor:.07, enablePan:false, enableZoom:false, minPolarAngle:0, maxPolarAngle:1.25, autoRotate:!reduce, autoRotateSpeed:.55});
+if (coarse) { controls.enabled = false; renderer.domElement.style.touchAction = 'pan-y'; $('dhRot').hidden = false; }
+scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc6ba, 1.1));
+const key = new THREE.DirectionalLight(0xfff1e0, 1.6); key.position.set(-30, 60, 40); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, {left:-40, right:40, top:40, bottom:-40, near:1, far:200}); key.shadow.bias = -.0004; key.shadow.radius = 4;
+scene.add(key);
+const W = 44, WH = 3.4;
+const group = new THREE.Group(); scene.add(group);
+const loader = new THREE.TextureLoader();
+const sideMat = new THREE.MeshStandardMaterial({color:0xf5f2ed, roughness:.85});
+const capMat = new THREE.MeshStandardMaterial({color:0x2e3035, roughness:.6});
+const wallMats = [sideMat, sideMat, capMat, sideMat, sideMat, sideMat];
+let walls = null, floor = null, base = null, D = 30, cur = null, rise = 1, pins = [];
+
+function build(T){
+  group.clear();
+  const g = WALLS?.[T.plan]?.g || [260, 180];
+  D = W * g[1] / g[0];
+  const tex = loader.load(T.plan + '.jpg', () => kick()); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({map:tex, roughness:.9}));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = .01; floor.receiveShadow = true; group.add(floor);
+  base = new THREE.Mesh(new THREE.BoxGeometry(W + 1.2, 1.2, D + 1.2), new THREE.MeshStandardMaterial({color:0xd9d1c5, roughness:.9}));
+  base.position.y = -.6; base.receiveShadow = true; group.add(base);
+  const rects = WALLS?.[T.plan]?.r || [];
+  const s = W / g[0];
+  walls = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), wallMats, rects.length);
+  walls.castShadow = true; walls.receiveShadow = true;
+  const o = new THREE.Object3D();
+  rects.forEach(([x, y, w, h], k) => { o.position.set((x + w / 2) * s - W / 2, WH / 2, (y + h / 2) * s - D / 2); o.scale.set(w * s, WH, h * s); o.updateMatrix(); walls.setMatrixAt(k, o.matrix); });
+  const wg = new THREE.Group(); wg.add(walls); group.add(wg); walls.userData.g = wg;
+  // pins
+  pins = T.rooms.map((r, i) => ({i, v:new THREE.Vector3((r[0] / 100 - .5) * W, WH + 1.2, (r[1] / 100 - .5) * D)}));
+  pinsEl.innerHTML = T.rooms.map((r, i) => `<button class="pin${r[4] ? '' : ' noimg'}" data-r="${i}" data-l="${esc(r[2])}" aria-label="${esc(r[2])}">+</button>`).join('');
+  // frame camera: start top-down, then rise
+  controls.target.set(0, 0, 0);
+  rise = reduce ? 1 : 0;
+  setCam(reduce ? 1 : 0);
+}
+function setCam(k){
+  const e = 1 - (1 - k) ** 3;
+  const polar = .02 + e * .78, dist = Math.max(W, D * 1.4) * (1.55 - e * .25);
+  const az = -.55 * e;
+  camera.position.set(Math.sin(polar) * Math.sin(az) * dist, Math.cos(polar) * dist, Math.sin(polar) * Math.cos(az) * dist);
+  camera.lookAt(controls.target);
+  walls.userData.g.scale.y = Math.max(.001, sm(.25, 1, k));
+}
+const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+/* info column */
+function drawInfo(T){
+  info.innerHTML = `<p class="eyebrow">${T.units} residences · ${esc(T.floors)}</p><h3>${esc(T.name)}</h3>
+    <div class="area">${T.area} <small>sq ft${T.extra ? ' ' + esc(T.extra) : ''}</small></div><p class="tiny">Indicative area, subject to final confirmation</p>
+    <div class="facts"><div><b>${T.beds}</b>Bedrooms</div><div><b>${T.units}</b>On the building</div><div><b>On request</b>Price</div></div>
+    <p style="color:#d6d0c8;margin:0 0 18px">${esc(T.desc)}</p><ul>${T.feats.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+    <div class="cta"><a class="btn terra" href="#enquire" data-type="${ENQ[T.id]}">Enquire about this residence</a><button class="btn ghost" data-tour>Take the tour</button></div>`;
+}
+tabs.innerHTML = TYPES.map(t => `<button role="tab" data-t="${t.id}">${t.tab}</button>`).join('');
+function showType(id){
+  cur = TYPES.find(t => t.id === id) || TYPES[0];
+  tabs.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === cur.id); b.setAttribute('aria-selected', b.dataset.t === cur.id); });
+  stopTour(); closeRoom(); build(cur); drawInfo(cur); drawPlan(cur); kick();
+}
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showType(b.dataset.t); });
+window.SKY.openType = id => { showType(id); document.getElementById('residences').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); };
+document.addEventListener('click', e => { const o = e.target.closest('[data-open-type]'); if (o && !o.closest('#panel')) window.SKY.openType(o.dataset.openType); });
+
+/* 2D plan view */
+const planview = $('planview'), planPi = $('planPi');
+function drawPlan(T){
+  const g = WALLS?.[T.plan]?.g || [260, 180];
+  planPi.style.setProperty('--ar', `${g[0]}/${g[1]}`);
+  planPi.innerHTML = `<img src="${T.plan}.jpg" alt="${esc(T.name)} floor plan">` + T.rooms.map((r, i) => `<button class="pin${r[4] ? '' : ' noimg'}" style="left:${r[0]}%;top:${r[1]}%" data-r="${i}" data-l="${esc(r[2])}" aria-label="${esc(r[2])}">+</button>`).join('');
+}
+dh.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; dh.querySelectorAll('[data-v]').forEach(x => x.classList.toggle('on', x === b)); const p = b.dataset.v === 'plan'; planview.classList.toggle('show', p); pinsEl.style.display = p ? 'none' : ''; });
+
+/* room card + tour */
+let ri = -1, tour = false, tourT = 0;
+const camGoal = {t:null, p:null};
+function openRoom(i, fromTour){
+  ri = i; const r = cur.rooms[i], imgs = r[4] || [];
+  const box = $('roomImg');
+  const old = box.querySelector('img.on');
+  if (imgs.length) { const im = new Image(); im.alt = r[2] + ", artist's impression"; im.src = imgs[0] + '.jpg'; box.append(im); requestAnimationFrame(() => im.classList.add('on')); if (old) { old.classList.remove('on'); setTimeout(() => old.remove(), 700); } box.querySelector('.none')?.remove(); }
+  else { box.querySelectorAll('img').forEach(x => x.remove()); if (!box.querySelector('.none')) box.insertAdjacentHTML('beforeend', '<div class="none"></div>'); box.querySelector('.none').textContent = 'Render coming soon. Ask our team for the latest visuals.'; }
+  $('roomRes').textContent = cur.name + (imgs.length ? ' · representative interior' : '');
+  $('roomName').textContent = r[2]; $('roomSize').textContent = r[3];
+  room.classList.add('show');
+  document.querySelectorAll('.pin').forEach(p => p.classList.toggle('on', +p.dataset.r === i));
+  const v = pins[i].v; camGoal.t = new THREE.Vector3(v.x * .55, 0, v.z * .55);
+  const dir = camera.position.clone().sub(controls.target).setY(0).normalize();
+  camGoal.p = camGoal.t.clone().add(dir.multiplyScalar(Math.max(W, D) * .72)).setY(Math.max(W, D) * .78);
+  controls.autoRotate = false;
+  if (!fromTour) stopTour();
+  kick();
+}
+function closeRoom(){ room.classList.remove('show'); document.querySelectorAll('.pin.on').forEach(p => p.classList.remove('on')); camGoal.t = camGoal.p = null; }
+const withImg = () => cur.rooms.map((r, i) => r[4] ? i : -1).filter(i => i >= 0);
+function startTour(){ tour = true; tourT = 0; $('tourBtn').classList.add('on'); $('tourBtn').textContent = '❚❚ Pause tour'; $('tourBtn').setAttribute('aria-pressed','true'); const l = withImg(); openRoom(l[0], true); kick(); }
+function stopTour(){ tour = false; $('prog').style.width = '0'; $('tourBtn').classList.remove('on'); $('tourBtn').textContent = '▶ Take the tour'; $('tourBtn').setAttribute('aria-pressed','false'); }
+$('tourBtn').onclick = () => tour ? stopTour() : startTour();
+info.addEventListener('click', e => { if (e.target.closest('[data-tour]')) { dh.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'}); startTour(); } });
+const step = d => { const l = tour ? withImg() : cur.rooms.map((_, i) => i); const k = l.indexOf(ri); openRoom(l[(k + d + l.length) % l.length], tour); tourT = 0; };
+$('roomPrev').onclick = () => step(-1); $('roomNext').onclick = () => step(1);
+$('roomX').onclick = () => { stopTour(); closeRoom(); };
+$('roomImg').onclick = () => { const r = cur.rooms[ri]; if (r?.[4]) window.SKY.openLb(r[4].map(n => [n, r[2]]), 0); };
+dh.addEventListener('click', e => { const p = e.target.closest('.pin'); if (p) openRoom(+p.dataset.r); });
+$('dhRot').onclick = () => { controls.enabled = !controls.enabled; $('dhRot').classList.toggle('on', controls.enabled); $('dhRot').textContent = controls.enabled ? 'Done' : 'Rotate'; renderer.domElement.style.touchAction = controls.enabled ? 'none' : 'pan-y'; };
+controls.addEventListener('start', () => { controls.autoRotate = false; camGoal.t = camGoal.p = null; });
+
+/* loop */
+const clock = new THREE.Clock(); let running = false, visible = false, idle = 0, started = false;
+const pv = new THREE.Vector3();
+function frame(){
+  if (!visible || document.hidden) { running = false; return; }
+  const dt = Math.min(clock.getDelta(), .05); let moving = controls.autoRotate || tour;
+  if (rise < 1 && started) { rise = Math.min(1, rise + dt * .55); setCam(rise); moving = true; }
+  else if (camGoal.t) { controls.target.lerp(camGoal.t, Math.min(1, dt * 2.2)); camera.position.lerp(camGoal.p, Math.min(1, dt * 2)); if (camera.position.distanceTo(camGoal.p) > .1) moving = true; }
+  if (tour) { tourT += dt; $('prog').style.width = Math.min(100, tourT / 5 * 100) + '%'; if (tourT > 5) step(1); }
+  if (rise >= 1) controls.update();
+  renderer.render(scene, camera);
+  const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight;
+  const els = pinsEl.children;
+  pins.forEach((p, k) => { pv.copy(p.v); group.localToWorld(pv); pv.project(camera); const el = els[k]; if (!el) return; el.style.transform = `translate(${(pv.x + 1) / 2 * w}px,${(1 - pv.y) / 2 * h}px)`; el.style.opacity = rise > .85 ? 1 : 0; });
+  if (moving || idle > 0) { idle = Math.max(0, idle - 1); requestAnimationFrame(frame); } else running = false;
+}
+function kick(){ idle = 30; if (!running && visible) { running = true; clock.getDelta(); requestAnimationFrame(frame); } }
+controls.addEventListener('change', kick);
+function size(){ const w = dh.clientWidth, h = dh.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); kick(); }
+new ResizeObserver(size).observe(dh);
+new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) { if (!started) { started = true; rise = reduce ? 1 : 0; } kick(); } }, {threshold:.3}).observe(dh);
+document.addEventListener('visibilitychange', kick);
+showType('3b'); size();
+const _show = showType; window.SKY.showType = id => _show(id);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
