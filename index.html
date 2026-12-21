@@ -120,47 +120,60 @@ a{color:inherit}img{display:block;max-width:100%}
 </section>
 
 <style>
-.rise{position:relative;height:620vh;background:#07090f}
-.rise-pin{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden}
-.sc{position:absolute;inset:0;margin:0;opacity:0;will-change:opacity}
-.sc img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;will-change:transform}
-.sc.tall img{height:155%;object-position:50% 30%}
-.rise-pin::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,9,15,.55) 0%,rgba(7,9,15,0) 22%,rgba(7,9,15,0) 55%,rgba(7,9,15,.85) 100%),linear-gradient(90deg,rgba(7,9,15,.55),rgba(7,9,15,0) 50%)}
-.cap{position:absolute;z-index:3;left:clamp(20px,5vw,64px);bottom:clamp(40px,10vh,110px);max-width:min(520px,80vw);opacity:0;transform:translateY(18px);will-change:opacity,transform}
-.cap small{display:block;color:#e9c3bd;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
-.cap h3{font-size:clamp(40px,6vw,84px);line-height:1;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500}
-.cap p{margin:14px 0 0;color:#ddd6cd;font-size:clamp(16px,1.4vw,19px);max-width:42ch}
-.alt-rail{position:absolute;z-index:3;right:clamp(18px,3vw,44px);top:14vh;bottom:32vh;width:120px;display:flex;justify-content:flex-end}
-.alt-rail .line{position:relative;width:1px;background:rgba(255,255,255,.28);height:100%}
-.alt-rail .tick{position:absolute;right:10px;transform:translateY(-50%);font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.55);white-space:nowrap;text-transform:uppercase;transition:color .3s}
-.alt-rail .tick.on{color:#fff}
-.alt-rail .tick::after{content:"";position:absolute;right:-14px;top:50%;width:7px;height:1px;background:rgba(255,255,255,.5)}
-.alt-rail .dot{position:absolute;left:-6px;width:13px;height:13px;border-radius:50%;background:#ffd29c;box-shadow:0 0 0 5px rgba(255,210,156,.2),0 0 18px #ffb46a;transform:translateY(-50%)}
-.altbig{position:absolute;z-index:3;right:clamp(18px,3vw,44px);bottom:clamp(30px,6vh,60px);text-align:right}
-.altbig small{display:block;font-size:12px;letter-spacing:.16em;color:rgba(255,255,255,.65);text-transform:uppercase}
-.altbig b{display:block;font-weight:300;font-size:clamp(44px,6vw,86px);line-height:1;letter-spacing:-.02em}
-.rise-intro{position:absolute;z-index:3;top:96px;left:clamp(20px,5vw,64px);font-size:13px;color:rgba(255,255,255,.7);letter-spacing:.12em;text-transform:uppercase}
-@media(max-width:700px){.alt-rail{width:auto;top:22vh;bottom:30vh}.alt-rail .tick{display:none}.altbig b{font-size:40px}.cap{bottom:150px}.sc.tall img{height:130%}}
+.walk{position:relative;height:560vh;background:#07090f}
+.walk-pin{position:sticky;top:0;height:100svh;min-height:600px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);overflow:hidden}
+.walk-txt{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:96px clamp(20px,4vw,64px) 40px}
+.walk-txt .eyebrow{margin-bottom:22px}
+.wcap{position:relative;min-height:230px}
+.wcap div{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.wcap div.on{opacity:1;transform:none}
+.wcap small{display:block;color:#e7c48e;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.wcap h3{font:500 italic clamp(40px,4.6vw,72px)/1 "Cormorant Garamond",Georgia,serif}
+.wcap p{margin:16px 0 0;color:#cfc8bf;font-size:clamp(16px,1.3vw,18px);max-width:38ch}
+.wlist{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:2px;max-width:340px}
+.wlist button{width:100%;display:flex;align-items:center;gap:14px;min-height:44px;padding:0 4px;border:0;background:none;color:#7d7a86;font:400 15px Jost,sans-serif;cursor:pointer;text-align:left;border-bottom:1px solid #1c1f2a;transition:color .3s}
+.wlist button b{font-weight:400;font-size:12px;width:22px}
+.wlist button i{margin-left:auto;width:0;height:1px;background:#e7c48e;transition:width .6s}
+.wlist button.on{color:#fff}.wlist button.on i{width:60px}
+.walk-vid{position:relative;overflow:hidden;background:#000}
+.walk-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;transform:scale(1.02)}
+.walk-vid video.on{opacity:1}
+.walk-vid::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#07090f 0%,rgba(7,9,15,0) 18%),linear-gradient(0deg,rgba(7,9,15,.5),rgba(7,9,15,0) 30%)}
+.wcount{position:absolute;z-index:2;right:24px;bottom:22px;font-size:13px;color:#ddd;letter-spacing:.12em}
+.wnote{font-size:12px;color:#6f6c78;margin-top:22px}
+@media(max-width:860px){.walk{height:520vh}.walk-pin{grid-template-columns:1fr;grid-template-rows:56svh auto}.walk-vid{order:-1}.walk-vid::after{background:linear-gradient(0deg,#07090f 0%,rgba(7,9,15,0) 35%)}.walk-txt{padding:12px 20px 20px;justify-content:flex-start}.walk-txt .eyebrow{display:none}.wcap{min-height:170px}.wlist{display:none}.wnote{display:none}}
 </style>
-<section class="rise" id="rise" aria-label="Rise through Askari Skyline">
-  <div class="rise-pin">
-    <figure class="sc"><img src="ext-entrance.jpg" alt="The arrival canopies at street level" loading="lazy"></figure>
-    <figure class="sc tall"><img src="ext-evening.jpg" alt="The façade rising above the boulevard" loading="lazy"></figure>
-    <figure class="sc"><img src="4b-lounge-1.jpg" alt="A residence lounge" loading="lazy"></figure>
-    <figure class="sc"><img src="3b-bed-4.jpg" alt="A bedroom suite with a wide window" loading="lazy"></figure>
-    <figure class="sc"><img src="roof-garden.jpg" alt="A penthouse rooftop garden" loading="lazy"></figure>
-    <figure class="sc"><img src="ext-aerial-night.jpg" alt="Askari Skyline from above at night" loading="lazy"></figure>
-    <div class="rise-intro">Rise through Skyline</div>
-    <div class="cap"><small>Arrival · street level</small><h3>Come home</h3><p>Two grand entrances beneath sculpted white canopies, steps from Airport Road.</p></div>
-    <div class="cap"><small>The façade</small><h3>Thirteen floors up</h3><p>Balconies, glass and warm light rising above the boulevard.</p></div>
-    <div class="cap"><small>Level 7 · the lounge</small><h3>Room to breathe</h3><p>Long, light-filled living rooms that open onto balconies in every residence.</p></div>
-    <div class="cap"><small>Level 11 · bedroom suite</small><h3>Wake up higher</h3><p>Private suites with wide windows and attached bathrooms.</p></div>
-    <div class="cap"><small>Penthouse level · rooftop garden</small><h3>A garden in the sky</h3><p>3,162 sq ft of private lawns and lounging above the city, for only four homes.</p></div>
-    <div class="cap"><small>Above Airport Road</small><h3>Askari Skyline</h3><p>Askari 10, Lahore. Your new address, seen from the top.</p></div>
-    <div class="alt-rail" aria-hidden="true"><div class="line" id="altLine"><span class="tick" style="top:0%">Sky</span><span class="tick" style="top:24%">Rooftop</span><span class="tick" style="top:35%">Level 11</span><span class="tick" style="top:58%">Level 7</span><span class="tick" style="top:100%">Street</span><i class="dot" id="altDot"></i></div></div>
-    <div class="altbig" aria-live="off"><small id="altLbl">Street level</small><b id="altNum">0 m</b><small>approx. height</small></div>
+<section class="walk" id="walk" aria-label="Walk through Askari Skyline">
+  <div class="walk-pin">
+    <div class="walk-txt">
+      <p class="eyebrow">Walk through Skyline</p>
+      <div class="wcap" id="wcap">
+        <div><small>01 · Arrival</small><h3>Come home</h3><p>Turn off Airport Road and the building rises ahead, lit up against the evening sky.</p></div>
+        <div><small>02 · The façade</small><h3>Up close</h3><p>Deep balconies, clean lines and warm light wrapping every floor.</p></div>
+        <div><small>03 · The entrance</small><h3>A grand arrival</h3><p>Sculpted white canopies over two residential entrances and the drop-off.</p></div>
+        <div><small>04 · Inside</small><h3>Step inside</h3><p>Bedroom suites, marble bathrooms and calm, light-filled lounges.</p></div>
+        <div><small>05 · The rooftop</small><h3>Gardens above</h3><p>Landscaped rooftop gardens crown the building, private to the penthouses.</p></div>
+      </div>
+      <ul class="wlist" id="wlist">
+        <li><button data-w="0"><b>01</b>Arrival<i></i></button></li>
+        <li><button data-w="1"><b>02</b>The façade<i></i></button></li>
+        <li><button data-w="2"><b>03</b>The entrance<i></i></button></li>
+        <li><button data-w="3"><b>04</b>Inside<i></i></button></li>
+        <li><button data-w="4"><b>05</b>The rooftop<i></i></button></li>
+      </ul>
+      <p class="wnote">Clips from the Askari Skyline animation · artist's impressions</p>
+    </div>
+    <div class="walk-vid" id="wvid">
+      <video muted playsinline loop preload="auto" poster="walk-approach.jpg" data-src="walk-approach.mp4"></video>
+      <video muted playsinline loop preload="none" poster="walk-facade.jpg" data-src="walk-facade.mp4"></video>
+      <video muted playsinline loop preload="none" poster="walk-entrance.jpg" data-src="walk-entrance.mp4"></video>
+      <video muted playsinline loop preload="none" poster="walk-inside.jpg" data-src="walk-inside.mp4"></video>
+      <video muted playsinline loop preload="none" poster="walk-rooftop.jpg" data-src="walk-rooftop.mp4"></video>
+      <div class="wcount" id="wcount">01 / 05</div>
+    </div>
   </div>
 </section>
+
 
 <style>
 .intro{padding:clamp(90px,12vw,160px) 0;background:var(--bg)}
@@ -237,10 +250,10 @@ a{color:inherit}img{display:block;max-width:100%}
     <div class="rail glass" id="rail" aria-label="Choose a level"></div>
     <div class="panel glass" id="panel" aria-live="polite"></div>
     <div class="sun glass" id="sun">
-      <label><span class="clock" id="clock">4:36 pm</span><input type="range" id="tod" min="5" max="23.75" step="0.05" value="16.6" aria-label="Time of day"></label>
-      <div class="seg" role="group" aria-label="Season"><button data-dec="23.44">June</button><button data-dec="0">March</button><button data-dec="-23.44" class="on">December</button></div>
+      <label><span class="clock" id="clock">4:36 pm</span><input type="range" id="tod" min="5" max="23.75" step="0.05" value="17" aria-label="Time of day"></label>
+      <div class="seg" role="group" aria-label="Time presets"><button data-t="9">Morning</button><button data-t="13">Midday</button><button data-t="17" class="on">Sunset</button><button data-t="20.5">Night</button></div>
       <button id="play" aria-pressed="false">▶ Play a day</button>
-      <p class="sunnote">Approximate sun path for Lahore. Shadows and light are indicative.</p>
+      <p class="sunnote">Drag the slider or pick a time. Approximate sun and shadows for Lahore.</p>
     </div>
     <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="spin" aria-label="Auto-turn" aria-pressed="true" class="on" title="Auto-turn">⟳</button><button id="touchRot" hidden aria-label="Rotate with touch" title="Rotate">✋</button></div>
   </div>
@@ -377,11 +390,12 @@ a{color:inherit}img{display:block;max-width:100%}
 .track img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform .2s linear}
 .track figcaption{position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:13px}
 .gal-prog{height:2px;background:#2b2c30;margin:18px clamp(16px,4vw,40px) 0;max-width:1240px}.gal-prog span{display:block;height:100%;width:0;background:var(--terra2)}
-@media(max-width:860px){.gal{height:auto!important}.gal-pin{position:relative;height:auto;padding:80px 0}.track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important}.track figure{width:82vw;scroll-snap-align:center}.track figure.sq{width:64vw}.track img{transform:none}.gal-prog{display:none}}
+.gal{height:auto!important}.gal-pin{position:relative;height:auto;padding:clamp(80px,10vw,120px) 0}.track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;scrollbar-width:thin}.track figure{scroll-snap-align:center}.track img{transform:none!important}.gal-prog{display:none}.garr{display:flex;gap:8px}.garr button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}.garr button:hover{background:var(--ink);color:#16171a}
+@media(max-width:860px){.track figure{width:82vw}.track figure.sq{width:64vw}}
 </style>
 <section class="gal" id="gallery">
   <div class="gal-pin">
-    <div class="wrap gal-head"><div><p class="eyebrow">Gallery</p><h2>A closer look</h2></div><p class="tiny">All images are artist's impressions.</p></div>
+    <div class="wrap gal-head"><div><p class="eyebrow">Gallery</p><h2>A closer look</h2></div><div class="garr"><button id="gPrev" aria-label="Previous images">←</button><button id="gNext" aria-label="Next images">→</button></div></div>
     <div class="track" id="track"></div>
     <div class="gal-prog"><span id="galProg"></span></div>
   </div>
@@ -653,14 +667,24 @@ const words = [...lit.querySelectorAll('span')].filter(s => !s.classList.contain
 /* scroll-driven effects */
 const hero = $('hero'), dusk = $('hDusk'), night = $('hNight'), meter = $('meter'), cuePct = $('cuePct'), cueTxt = $('cueTxt'), hTime = $('hTime'), sHint = $('sHint');
 const gal = $('gallery'), track = $('track'), galProg = $('galProg');
-const riseEl = $('rise'), scs = [...riseEl.querySelectorAll('.sc')], caps = [...riseEl.querySelectorAll('.cap')], ticks = [...riseEl.querySelectorAll('.tick')];
-const ALTS = [0, 14, 26, 40, 47, 62], LBL = ['Street level', 'Rising up the façade', 'Level 7', 'Level 11', 'Penthouse level', 'Above Airport Road'];
+const walkEl = $('walk'), wv = [...walkEl.querySelectorAll('video')], wc = [...$('wcap').children], wb = [...$('wlist').querySelectorAll('button')];
+let wi = -1;
+const load = v => { if (v && !v.getAttribute('src')) { v.src = v.dataset.src; v.preload = 'auto'; } };
+load(wv[0]);
+function setWalk(i){
+  if (i === wi) return; wi = i;
+  wv.forEach((v, k) => { if (k === i) { load(v); try { v.currentTime = 0; } catch {} v.play().catch(() => {}); v.classList.add('on'); } else { v.classList.remove('on'); setTimeout(() => { if (k !== wi) v.pause(); }, 1000); } });
+  load(wv[i + 1]);
+  wc.forEach((c, k) => c.classList.toggle('on', k === i)); wb.forEach((b, k) => b.classList.toggle('on', k === i));
+  $('wcount').textContent = `0${i + 1} / 0${wv.length}`;
+}
+wb.forEach((b, k) => b.onclick = () => scrollTo({top: walkEl.offsetTop + (walkEl.offsetHeight - innerHeight) * (k + .5) / wv.length, behavior: 'smooth'}));
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const fmt = h => { const H = Math.floor(h), M = Math.round((h - H) * 60); const hh = ((H + 11) % 12) + 1; return `${hh}:${String(M).padStart(2,'0')} ${H >= 12 && H < 24 ? 'pm' : 'am'}`; };
 let galLen = 0;
 function sizeGal(){
-  if (innerWidth <= 860) { gal.style.height = ''; return; }
+  gal.style.height = ''; return;
   galLen = Math.max(0, track.scrollWidth - innerWidth);
   gal.style.height = (innerHeight + galLen) + 'px';
 }
@@ -679,32 +703,17 @@ function onScroll(){
   cueTxt.textContent = n > .95 ? 'Askari Skyline after dark' : 'Scroll to switch on the lights';
   hTime.textContent = fmt(18 + 40/60 + n * 1.5) + ' · Airport Road';
   sHint.style.opacity = p > .05 ? 0 : 1;
-  // rise journey
-  const rr = riseEl.getBoundingClientRect();
-  if (rr.bottom > 0 && rr.top < vh) {
-    const N = scs.length, sp = clamp(-rr.top / (rr.height - vh)) * (N - 1) * 1.04 - .02, sv = clamp(sp, 0, N - 1);
-    scs.forEach((el, i) => {
-      const d = sp - i, op = clamp(1 - Math.max(0, Math.abs(d) - .28) / .38);
-      el.style.opacity = (i === 0 && d < 0) || (i === N - 1 && d > 0) ? 1 : op;
-      const im = el.firstElementChild;
-      if (el.classList.contains('tall')) im.style.transform = `translate3d(0,${-(1 - clamp((d + .7) / 1.4)) * 35.5}%,0)`;
-      else im.style.transform = `translate3d(0,${clamp(d, -1, 1) * -5}%,0) scale(${1.1 - .05 * clamp(1 - Math.abs(d))})`;
-    });
-    caps.forEach((el, i) => { const d = sp - i; el.style.opacity = clamp(1 - Math.abs(d) * 2.4); el.style.transform = `translateY(${-d * 40}px)`; });
-    const k = Math.min(N - 2, Math.floor(sv)), f = sv - k, a = ALTS[k] + (ALTS[k + 1] - ALTS[k]) * f;
-    $('altNum').textContent = sv > N - 1.25 ? 'Sky' : a < 1.5 ? '0 m' : '≈ ' + Math.round(a) + ' m';
-    $('altLbl').textContent = LBL[Math.round(sv)];
-    $('altDot').style.top = ((1 - a / 62) * 100) + '%';
-    const near = ['Sky','Rooftop','Level 11','Level 7','Street'][[5,4,3,2,0].reduce((b, idx, j, arr) => Math.abs(ALTS[idx] - a) < Math.abs(ALTS[arr[b]] - a) ? j : b, 0)];
-    ticks.forEach(t => t.classList.toggle('on', t.textContent === near));
-  }
+  // walk-through chapters
+  const wr = walkEl.getBoundingClientRect();
+  if (wr.bottom > vh * .3 && wr.top < vh * .7) setWalk(Math.min(wv.length - 1, Math.floor(clamp(-wr.top / (wr.height - vh)) * wv.length * .999)));
+  else if (wi >= 0) { wv[wi].pause(); wi = -1; }
   // lit words
   const lr = lit.getBoundingClientRect();
   const lp = clamp((vh * .85 - lr.top) / (lr.height + vh * .35));
   const k = Math.round(lp * words.length);
   words.forEach((w, i) => w.classList.toggle('on', i < k));
   // gallery horizontal
-  if (innerWidth > 860) {
+  if (false) {
     const g = gal.getBoundingClientRect();
     const gp = clamp(-g.top / Math.max(1, galLen));
     track.style.transform = `translate3d(${-gp * galLen}px,0,0)`;
@@ -727,6 +736,7 @@ document.querySelectorAll('[data-count]').forEach(el => cObs.observe(el));
 
 /* gallery */
 const G = [['ext-night-street','Airport Road at night'],['ext-dusk','Dusk from the boulevard'],['4b-lounge-1','4 Bed lounge'],['ext-aerial-day','Aerial view with rooftop gardens'],['3b-bed-4','Bedroom suite'],['ext-entrance','Arrival canopies'],['kitchen-1','Kitchen'],['ext-evening','Evening façade'],['dining-1','Drawing & dining'],['ext-aerial-night','The block by night'],['4b-bath-2','Master bathroom'],['roof-garden','Penthouse rooftop garden'],['ext-night','Under the stars']];
+$('gPrev').onclick = () => track.scrollBy({left: -track.clientWidth * .7, behavior: 'smooth'}); $('gNext').onclick = () => track.scrollBy({left: track.clientWidth * .7, behavior: 'smooth'});
 track.innerHTML = G.map((g, i) => `<figure data-g="${i}"${/^ext|roof/.test(g[0]) ? '' : ' class="sq"'} tabindex="0" role="button" aria-label="${esc(g[1])}"><img src="${g[0].startsWith('ext') ? g[0] + '-sm.jpg' : IMG(g[0])}" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join('');
 const lb = $('lbDlg'); let lbList = [], li = 0;
 const drawLb = () => { $('lbImg').src = IMG(lbList[li][0]); $('lbImg').alt = lbList[li][1]; $('lbCap').textContent = lbList[li][1] + " · artist's impression"; };
@@ -912,7 +922,7 @@ const ctx = new THREE.Group(); scene.add(ctx);
 
 /* sun & sky */
 const LAT = 31.53 * Math.PI / 180;
-let tod = 16.6, dec = -23.44;
+let tod = 17, dec = -10;
 const SKY = [ // elevation (deg) -> [top, mid, horizon, fog]
   [-12, '#04060c', '#0a0e1c', '#161c30', '#0f1424'],
   [-5,  '#0f1528', '#2a2c4c', '#6b4f66', '#3a3048'],
@@ -948,12 +958,14 @@ function applySun(){
   lampMat.color.set(L > .3 ? '#ffd9a0' : '#8a8f99');
   poolMat.emissiveIntensity = .2 + .8 * L;
   const ac = $('clock'); ac.textContent = fmt(tod);
+  presets.forEach(b => b.classList.toggle('on', Math.abs(+b.dataset.t - tod) < .3));
   ac.title = el > 0 ? `Sun ${Math.round(el)}° above the horizon` : 'After sunset';
   kick();
 }
 const fmt = h => { h = ((h % 24) + 24) % 24; const H = Math.floor(h), M = Math.round((h - H) * 60) % 60; return `${((H + 11) % 12) + 1}:${String(M).padStart(2,'0')} ${H >= 12 ? 'pm' : 'am'}`; };
 $('tod').addEventListener('input', e => { tod = +e.target.value; stopPlay(); applySun(); });
-$('sun').querySelectorAll('[data-dec]').forEach(b => b.onclick = () => { dec = +b.dataset.dec; $('sun').querySelectorAll('[data-dec]').forEach(x => x.classList.toggle('on', x === b)); applySun(); });
+const presets = [...$('sun').querySelectorAll('[data-t]')];
+presets.forEach(b => b.onclick = () => { stopPlay(); tod = +b.dataset.t; $('tod').value = tod; applySun(); });
 let playing = false;
 function stopPlay(){ playing = false; $('play').textContent = '▶ Play a day'; $('play').classList.remove('on'); $('play').setAttribute('aria-pressed','false'); }
 $('play').onclick = () => { if (playing) return stopPlay(); playing = true; if (tod > 22.5) tod = 5.5; $('play').textContent = '❚❚ Pause'; $('play').classList.add('on'); $('play').setAttribute('aria-pressed','true'); kick(); };
